@@ -1,0 +1,49 @@
+{
+  "id": "foundation-community-events",
+  "name": "Vela Clara Foundation Community Events Grant",
+  "lane": "grants",
+  "country": "Portugal",
+  "gives": {
+    "kind": "cash",
+    "amount_min": 5000,
+    "amount_max": 15000,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Foreign-registered companies may apply",
+      "status": "met",
+      "source_url": "https://vela-clara-foundation.example/community-events-grant",
+      "quote": "Organisers registered in Portugal or abroad are eligible, including foreign-registered companies."
+    },
+    {
+      "text": "Event is in Portugal and open to the public",
+      "status": "met",
+      "source_url": "https://vela-clara-foundation.example/community-events-grant",
+      "quote": "The event must take place in Portugal and be open to the public."
+    },
+    {
+      "text": "Licensed bars allowed; grant money may not buy alcohol",
+      "status": "met",
+      "source_url": "https://vela-clara-foundation.example/community-events-grant",
+      "quote": "Licensed bars are allowed, but grant money may not buy alcohol."
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "2027-02-15",
+  "time_to_cash_days": 103,
+  "how_to_apply": "Register, answer four questions of up to 250 words each, and upload a one page budget.",
+  "apply_url": "https://vela-clara-foundation.example/apply",
+  "path": "cold",
+  "ai_written_answers": "unknown",
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://vela-clara-foundation.example/community-events-grant",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/foundation-grant.html"
+}

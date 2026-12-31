@@ -1,0 +1,65 @@
+{
+  "id": "street-food-vendor",
+  "name": "Forno do Pirilampo",
+  "lane": "vendors",
+  "country": "Portugal",
+  "gives": {
+    "kind": "cash",
+    "amount_min": 450,
+    "amount_max": 450,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Books evening and weekend markets in and around Lisbon",
+      "status": "met",
+      "source_url": "https://forno-do-pirilampo.example/",
+      "quote": "We book evening and weekend markets in and around Lisbon."
+    },
+    {
+      "text": "Needs at least 3 by 3 metres and one power connection",
+      "status": "met",
+      "source_url": "https://forno-do-pirilampo.example/",
+      "quote": "We need a space of at least 3 by 3 metres, one power connection for lights and card reader"
+    },
+    {
+      "text": "Needs permission to run a wood oven",
+      "status": "unknown",
+      "source_url": "https://forno-do-pirilampo.example/",
+      "quote": "permission to run a wood oven"
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "rolling",
+  "time_to_cash_days": null,
+  "how_to_apply": "Email the co-owner who handles bookings.",
+  "apply_url": "",
+  "path": "cold",
+  "contact": {
+    "name": "Inês Carvoeira",
+    "role": "Co-owner, bookings",
+    "channel": "bookings@forno-do-pirilampo.example",
+    "found_via": "Business website"
+  },
+  "fit_evidence": [
+    {
+      "text": "Cooked at the Mercado das Sete Mesas weekend in June 2026",
+      "source_url": "https://forno-do-pirilampo.example/"
+    },
+    {
+      "text": "Books evening and weekend markets in and around Lisbon",
+      "source_url": "https://forno-do-pirilampo.example/"
+    }
+  ],
+  "ai_written_answers": "unknown",
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://forno-do-pirilampo.example/",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/vendor-site.html"
+}

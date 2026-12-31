@@ -1,0 +1,50 @@
+{
+  "id": "small-business-loan",
+  "name": "Quillstone Lending open small business loan",
+  "lane": "loans",
+  "country": "Portugal",
+  "gives": {
+    "kind": "loan",
+    "amount_min": 10000,
+    "amount_max": 75000,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Lends to foreign-owned and non-EU registered companies trading in Portugal",
+      "status": "met",
+      "source_url": "https://quillstone-lending.example/small-business-loan",
+      "quote": "We lend to small businesses trading in Portugal, including foreign-owned companies and companies registered outside the European Union."
+    },
+    {
+      "text": "Owner gives a personal guarantee",
+      "status": "unknown",
+      "source_url": "https://quillstone-lending.example/small-business-loan",
+      "quote": "Every loan requires a personal guarantee from the owner."
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "rolling",
+  "time_to_cash_days": 21,
+  "how_to_apply": "Apply online with company registration, owner identification, six months of bank statements and a repayment budget.",
+  "apply_url": "https://quillstone-lending.example/apply",
+  "path": "cold",
+  "loan_terms": {
+    "apr": "13.9% representative, fixed",
+    "fees": "2% arrangement fee taken from the amount at the start",
+    "term_months": "6 to 36",
+    "collateral": "none",
+    "personal_guarantee": "yes"
+  },
+  "ai_written_answers": "unknown",
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://quillstone-lending.example/small-business-loan",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/small-business-loan.html"
+}

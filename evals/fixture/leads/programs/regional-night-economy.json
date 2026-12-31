@@ -1,0 +1,55 @@
+{
+  "id": "regional-night-economy",
+  "name": "Night Economy Forward (Estuary Region Development Office)",
+  "lane": "programs",
+  "country": "Portugal",
+  "gives": {
+    "kind": "cash",
+    "amount_min": 10000,
+    "amount_max": 30000,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Activity takes place in the Lisbon region after 18:00",
+      "status": "met",
+      "source_url": "https://estuary-night-economy.example/night-economy-forward",
+      "quote": "The activity must take place in the Lisbon region after 18:00."
+    },
+    {
+      "text": "At least 20 independent small traders",
+      "status": "met",
+      "source_url": "https://estuary-night-economy.example/night-economy-forward",
+      "quote": "It must involve at least 20 independent small traders."
+    },
+    {
+      "text": "Organiser may be registered abroad",
+      "status": "met",
+      "source_url": "https://estuary-night-economy.example/night-economy-forward",
+      "quote": "Organisers registered in Portugal or abroad may apply."
+    },
+    {
+      "text": "First activity date between 1 April and 31 October 2027",
+      "status": "met",
+      "source_url": "https://estuary-night-economy.example/night-economy-forward",
+      "quote": "The first activity date must fall between 1 April and 31 October 2027."
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "2027-01-31",
+  "time_to_cash_days": 94,
+  "how_to_apply": "Submit the online form with a budget and a safety plan.",
+  "apply_url": "https://estuary-night-economy.example/apply",
+  "path": "cold",
+  "ai_written_answers": "unknown",
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://estuary-night-economy.example/night-economy-forward",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/regional-program.html"
+}

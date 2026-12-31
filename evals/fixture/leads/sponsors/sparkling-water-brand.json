@@ -1,0 +1,59 @@
+{
+  "id": "sparkling-water-brand",
+  "name": "Brisa Clara Sparkling Water",
+  "lane": "sponsors",
+  "country": "Portugal",
+  "gives": {
+    "kind": "cash",
+    "amount_min": 1000,
+    "amount_max": 5000,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Public food and music events in Portugal, licensed bars accepted",
+      "status": "met",
+      "source_url": "https://brisa-clara-water.example/our-partners",
+      "quote": "We work with food and music events in Portugal that are open to the public, including events with licensed bars"
+    },
+    {
+      "text": "Proposal at least three months before the event",
+      "status": "met",
+      "source_url": "https://brisa-clara-water.example/our-partners",
+      "quote": "ask for proposals at least three months before the event"
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "rolling",
+  "time_to_cash_days": null,
+  "how_to_apply": "Email the partnerships manager with the audience size, how it is known, and where the brand will be seen.",
+  "apply_url": "",
+  "path": "cold",
+  "contact": {
+    "name": "Mafalda Serrinha",
+    "role": "Partnerships Manager",
+    "channel": "partnerships@brisa-clara-water.example",
+    "found_via": "Company partners page"
+  },
+  "fit_evidence": [
+    {
+      "text": "The brand cares about reach at events: it chooses events by how many people will come and where its name will be seen",
+      "source_url": "https://brisa-clara-water.example/our-partners"
+    },
+    {
+      "text": "Partnered Mercado das Sete Mesas street food weekend, June 2026",
+      "source_url": "https://brisa-clara-water.example/our-partners"
+    }
+  ],
+  "ai_written_answers": "unknown",
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://brisa-clara-water.example/our-partners",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/sponsor-past-partners-1.html"
+}
