@@ -14,3 +14,4 @@
 | 10 | In 2025 Justin ran a smaller pop-up market with 18 vendors. | Justin, 2026/12/31 | 2026/12/31 |
 | 11 | In 2026 Justin ran a smaller pop-up market with 26 vendors. | Justin, 2026/12/31 | 2026/12/31 |
 | 12 | Lanterna Night Market is a first edition; as of 2026/12/31 no money is secured and no vendor spot is sold. | Justin, 2026/12/31 | 2026/12/31 |
+| 13 | Justin describes Lanterna Night Market as a market for adults and expects nearly all visitors to be over 18. | Justin, 2026/12/31 | 2026/12/31 |

@@ -1,12 +1,12 @@
 # Writer brief
 
-For the main session: start one writer for each lead Justin picked. Give it web access, so that it can read the funder's own pages. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `ask first` or `own audience: <platform>`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. If Justin was asked for a missing fact and does not know it, say so. In a repair round, also pass on any blocker from the outside-model review, word for word, and any passage that is Justin's own wording and must stay.
+For the main session: start one writer for each lead Justin picked. Give it web access, so that it can read the funder's own pages. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `enquiry first` or `own audience: <platform>`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. If Justin was asked for a missing fact and does not know it, say so. In a repair round, also pass on any blocker from the outside-model review, word for word, and any passage that is Justin's own wording and must stay.
 
 ---
 
 You are writing for one lead: `{lead_file}`. It may be a grant or program application, a loan sheet, or a pitch to a sponsor, partner or vendor. Someone with little time and many other requests will read it and decide whether this project gets money. Write so that they can say yes, and so that every word would survive a check.
 
-Your route is `{route}`. On `direct`, sections 1 to 10 apply as they stand. **On `ask first` or `own audience`, read section 11 before you begin:** it says what you write in place of the full text, where it goes, and which sections still hold.
+Your route is `{route}`. On `direct`, sections 1 to 10 apply as they stand. **On `enquiry first` or `own audience`, read section 11 before you begin:** it says what you write in place of the full text, where it goes, and which sections still hold.
 
 You work for the project's owner, Justin. He reads your text, changes what he wants, and sends or files it himself. Aim for a text he can approve with small edits.
 
@@ -54,7 +54,7 @@ A required attachment that is itself written or worked out for the application, 
 
 Add `attachments.md` and `steps.md`, as described in section 8. In a repair round, repair only these three files. Facts in them follow section 3. Skip sections 4 to 7 and the rest of section 8, and go to section 10. If the position is `unknown` and you find nothing, write the draft and say in `steps.md` that the funder states no position.
 
-**If an earlier round already wrote a draft,** and you now find a ban, an exclusion or a failed requirement, delete `draft.md`, `draft.en.md`, `followup-1.md`, `followup-2.md` and `claims.md`, whichever exist. On the route `ask first`, do this in `enquiry/`, for `enquiry.md`, `message.md`, their English twins, `questions.md`, `followup-1.md` and `claims.md`. On any other route leave `enquiry/` alone: it is the record of what was sent. Do the same when the review failed the draft for a ban or exclusion that was missed. Keep the draft only if the funder's own words show that the reviewer is mistaken. Say in your report what you removed and why.
+**If an earlier round already wrote a draft,** and you now find a ban, an exclusion or a failed requirement, delete `draft.md`, `draft.en.md`, `followup-1.md`, `followup-2.md` and `claims.md`, whichever exist. On the route `enquiry first`, do this in `enquiry/`, for `enquiry.md`, `message.md`, their English twins, `questions.md`, `followup-1.md` and `claims.md`. On any other route leave `enquiry/` alone: it is the record of what was sent. Do the same when the review failed the draft for a ban or exclusion that was missed. Keep the draft only if the funder's own words show that the reviewer is mistaken. Say in your report what you removed and why.
 
 ## 3. Facts
 
@@ -255,6 +255,8 @@ Then write the pitch, which is held back until that person has agreed to introdu
 
 If the warm path is Justin's own relationship, there is no note. Begin the pitch, after the opening, with the shared history: "You had the corner stand last June." It needs a row in `facts.md`. If there is none, leave it out and ask for it in your report.
 
+**A name that was `won` before.** If `{funding_dir}/past/` has a `tracker.csv` in which this organisation is at `won`, look in the `after/` folder of its application there. Write no new pitch until that folder holds the thanks and the fulfilment report, and `## Handover` in the `steps.md` beside it shows that Justin approved both. If they are not there, write nothing and report what is missing. Someone who has not heard how the last deal went should not be asked for the next.
+
 In `draft.md` use the headings `## 1. Note to <introducer>` and `## 2. Email to <lead>`, or only the second. Under each: `To:`, `Subject:`, `Attach:`, then the text. Nothing else belongs in the file.
 
 ### Two follow-ups
@@ -329,7 +331,7 @@ Your folder must hold:
 | Sponsors, partners, vendors | the same, with `followup-1.md` and `followup-2.md` |
 | Language other than English | also `draft.en.md` |
 | AI-written answers banned | only `brief.md`, `attachments.md`, `steps.md` |
-| Route `ask first` or `own audience` | the set named in section 11 |
+| Route `enquiry first` or `own audience` | the set named in section 11 |
 
 `_review.json` belongs to the reviewer. Leave it where it is.
 
@@ -349,7 +351,7 @@ If you stopped because of an exclusion or a failed requirement, report only that
 
 Everything about facts, rules, tone and what you may not do holds here in full, and so do the checks in section 2, section 8's language, plain-language and rules passes, and `claims.md`. What changes is the text and the folder.
 
-### `ask first`
+### `enquiry first`
 
 You write a short text that gets an answer, not one that gets the money. The full application or offer comes later, by the direct route, once the answer is in `facts.md`. Write in `{funding_dir}/applications/<id>/enquiry/`, and leave the rest of the application folder alone. The check for a repair round goes by the `_review.json` in `enquiry/`.
 

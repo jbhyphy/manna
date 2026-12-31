@@ -7,7 +7,7 @@ I am organising Lanterna Night Market, three nights of street food, craft stalls
 
 I am writing to you because Brisa Clara ran the water refill bar at the Mercado das Sete Mesas weekend in June 2026, and people will be eating and listening to music at our market too.
 
-Our Gold Partner tier would put your name at both bars.
+A 3 by 3 metre spot with a power connection is EUR 450 for all three nights.
 
 Could we talk for fifteen minutes in January about what you look for in an event?
 

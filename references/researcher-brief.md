@@ -27,7 +27,7 @@ You work for the project's owner, Justin. He will spend time and reputation on w
 4. `{skill_dir}/references/lead-record.md`, the exact shape of what you hand back.
 5. Saved funder or sponsor pages and lists named under `Assets to reuse`. Use them to find names, and confirm everything on the live page.
 6. For sponsors, partners and vendors: `{funding_dir}/warm.csv`, and the price list, tiers and spot list named under `Assets to reuse`.
-   For grants, loans and programs: only the rows in `warm.csv` whose `source` says "too late:". They were sound last time and missed the date, so look first at whether their next round is open.
+   For grants, loans and programs: only the rows in `warm.csv` whose `source` says "too late:", in capitals or not. They were sound last time and missed the date, so look first at whether their next round is open.
 
 Then write yourself a short filter from what you read, and hold every candidate against it:
 

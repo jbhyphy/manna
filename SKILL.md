@@ -66,11 +66,11 @@ Read the top of `references/researcher-brief.md`. Start one researcher for each 
 
 Read the top of `references/checker-brief.md`. Start one checker for each lane that has such leads, and none for a lane without. Give it their ids, not the researcher's report. It runs `scripts/leadcheck.py` and `scripts/linkcheck.py` itself and writes `_check.json`. If that file is missing, or a pass gives no funder URL, the lane or lead is not checked: have it checked again, once. If that fails too, list it as not checked, with the cause, and carry on without it. Never treat it as passed or failed.
 
-When every checker is done, read section 1 of `references/shortlist.md`. Then take the results of **all lanes together, in one call,** with the ids checked in this run, never those of earlier runs, and without the passes that section tells you to leave out:
+When every checker is done, read section 1 of `references/shortlist.md`. Then take the results of **all lanes together, in one call,** with the ids checked in this run, never those of earlier runs, and without the ids that section tells you to leave out:
 
 `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}" ingest --ids <id1>,<id2>,...`
 
-It applies the corrections, sets duplicates aside, rejects the fails and adds the passes as `checked`, in a safe order. **Never copy `corrected_fields` into a lead file yourself, and never run `add`, `reject` or `status <id> checked` by hand for a checker's result:** done by hand, these block or reset good leads. Act on every part of the JSON `ingest` prints:
+It applies the corrections, sets duplicates aside, rejects the fails and adds the passes as `checked`, in a safe order. **Never copy `corrected_fields` into a lead file yourself, and never run `add`, `reject` or `status <id> checked` by hand for a checker's result:** done by hand, these block or reset good leads. The one exception is a new round of a lost program: its id never goes to `ingest`, and section 8 of `references/handover.md` says what to do instead. Act on every part of the JSON `ingest` prints:
 
 | Part | What you do |
 |---|---|
@@ -83,13 +83,13 @@ It applies the corrections, sets duplicates aside, rejects the fails and adds th
 
 ### 5. Shortlist: STOP 2
 
-Read the rest of `references/shortlist.md`. Write `plan.md`: amount, chance, date the money lands, effort, gaps and route (`direct` or `ask first`) for each lead, with the total and the cash calendar against the need. If he has a multi-model setup, get one outside opinion on the plan. Then stop. For every loan, show the true cost and any personal guarantee. Say when an amount is the project's own price and not the buyer's known budget.
+Read the rest of `references/shortlist.md`. Write `plan.md`: amount, chance, date the money lands, effort, gaps and route (`direct` or `enquiry first`) for each lead, with the total and the cash calendar against the need. If he has a multi-model setup, get one outside opinion on the plan. Then stop. For every loan, show the true cost and any personal guarantee. Say when an amount is the project's own price and not the buyer's known budget.
 
-After he answers: `status <id> picked --note "route: <direct or ask first>"`, or `status <id> no_bid --note "<reason>"`.
+After he answers: `status <id> picked --note "route: <direct or enquiry first>"`, or `status <id> no_bid --note "<reason>"`.
 
 ### 6. Write
 
-Read the top of `references/writer-brief.md`. Start one writer for each picked lead, in parallel. Fill in `{lead_file}`, `{funding_dir}` and `{route}`. Each writes only in `Funding/applications/<id>/`. On the route `ask first` it writes a short enquiry, and the full text only after the answer. If the funder bans AI-written answers, the writer produces a briefing for Justin and no draft.
+Read the top of `references/writer-brief.md`. Start one writer for each picked lead, in parallel. Fill in `{lead_file}`, `{funding_dir}` and `{route}`. Each writes only in `Funding/applications/<id>/`. On the route `enquiry first` it writes a short enquiry, and the full text only after the answer. If the funder bans AI-written answers, the writer produces a briefing for Justin and no draft.
 
 ### 7. Review, hand over and track: STOP 3
 

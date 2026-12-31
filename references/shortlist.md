@@ -18,7 +18,7 @@ The angle of the copy that goes is not lost: write it into the kept lead's entry
 
 **Leave out passes that prove nothing.** Look at every `pass` before the call. If its `reason` gives no URL of the funder's own page, or the lead would end with `verified: false` once its corrections are in, have it checked again, once. If that does not mend it, leave its id out of `--ids`. The lead then stays out of the tracker, the table and the totals. List it under "On hold" as "not checked", with the cause. The next run checks it again.
 
-**Then run it,** with every other id checked in this run, new or held last time, and no id from an earlier run:
+**Then run it,** with every other id checked in this run, new or held last time, and no id from an earlier run. Leave out too the id of a lost program that was checked for a new round: it never goes through `ingest` ("A new round of the same program" in section 8 of `references/handover.md`):
 
 `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}" ingest --ids <id1>,<id2>,...`
 
@@ -29,7 +29,7 @@ Go through each part of what `ingest` printed. Where it says to have a lead chec
 - **`added`:** in the tracker at `checked`, and in the plan.
 - **`rejected`:** in `rejected.csv` with the checker's reason. Later runs skip them.
 - **`set_aside`:** the file now starts with `_`, and the organisation is not blocked. These are duplicates, and failed copies of an organisation whose other copy did not fail. If that other copy was not checked in this run, it still has to be. Say why in the plan message when it matters, for example when Justin might look for it in the other lane.
-- **`held`:** could not be verified either way, so it stays out of the table and the totals. List it under an "On hold" line with what it is waiting for, from the reason given. It is checked again on the next run. Three reasons come from `ingest` and not from the checker:
+- **`held`:** could not be verified either way, so it stays out of the table and the totals. List it under an "On hold" line with what it is waiting for, from the reason given. It is checked again on the next run. For a reason starting "ask first: needs an introduction", tell Justin exactly what lifts it: the person who can introduce the project agrees to do so, or the funder invites an approach. When one of these has happened, record it as a row in `facts.md`, and the next check can pass the lead. Three reasons come from `ingest` and not from the checker:
   - "correction made the record invalid" or "id cannot be corrected": the lead is not waiting for anything. Have the checker mend its `corrected_fields`, once, then run `ingest` again. If it is held again, leave it on hold.
   - "wrong lane: belongs in <lane>": see "A lead in the wrong lane" below.
 - **`refused`:** not added, and the tracker was not changed. Name it in the plan message, with the reason:
@@ -52,6 +52,8 @@ The old entry can stay in the old lane's `_check.json`, because the entry in the
 
 "On hold" also covers leads still held from earlier runs in lanes that did not run today: every lead file in any lane folder that does not start with `_` and whose name `tracker.py known` calls `new`. Take the reason from the lead's entry in `_check.json`. If there is none in the folder the file is in, look in the other lanes: a lead moved by hand leaves its old entry behind.
 
+It covers as well a lost program whose check for a new round ended in `hold`. Its row stays at `lost`, so `known` does not call it `new`: take it from this run's result, or from its `feedback.md` on a later run.
+
 Collect every "Ask Justin:" question the checker left. If the answer would decide whether a lead is worth bidding for, ask it now, one question at a time, and record it in `facts.md`.
 
 On a rerun, include every lead that still has the status `checked`, and look at the others with `tracker.py list`. It marks a passed deadline with `PAST`, and one it cannot read with `BAD DATE`: look that one up in the lead file. Before you plan, look at the deadline and the age of each of these leads:
@@ -60,7 +62,7 @@ On a rerun, include every lead that still has the status `checked`, and look at 
 - **Checked over 30 days ago,** going by `last_action_date` in `tracker.csv`: open the funder's own page again before the lead goes into the new plan, and say in the plan that you did. If it still holds, record that with `tracker.py status <id> checked --note "<the old note>; source opened again <date>"`, which is not a checker's result and so allowed by hand. If a value changed, correct the lead file and its tracker row, as "The lead record was wrong" in section 1 of `references/handover.md` describes. If the page will not open, say so in the lead's row. If it now shows the round closed or the project excluded, do not put the lead in the plan: give its id to the lane's checker in this run, so that the verdict comes from a check and goes through `ingest`.
 - **Near,** meaning within two weeks or sooner than its effort allows: keep it if it can still be done, and flag it in the message.
 
-Money already won or agreed makes the need smaller. Leads already picked, drafted, approved, sent or replied go in a short "Already in play" list under the table, so that he neither picks them twice nor forgets them. Those at `picked` have unfinished writing: "Leads at `picked`" in section 7 of `references/handover.md` says how to carry on.
+Money already won or agreed makes the need smaller. Leads already picked, drafted, approved, sent or replied go in a short "Already in play" list under the table, so that he neither picks them twice nor forgets them. Rebuild that list on every run from `tracker.csv`, never from the old `plan.md`: every row from `picked` to `replied`, each with its route, from its note or by the fallback under "Which route a lead is on" in section 4 of `references/handover.md`. Own-audience picks have no row, so copy each `Picked by Justin, <date>` over from the old `plan.md` before you replace it. Those at `picked` have unfinished writing: "Leads at `picked`" in section 7 of `references/handover.md` says how to carry on.
 
 ## 2. Judge each lead
 
@@ -104,6 +106,8 @@ If the funder bans AI-written answers, he writes them himself: put that in `Gaps
 
 List the proof that winners usually have and this project lacks. Compare the lead's criteria, the funder's scoring guide and its past winners with `facts.md`. Common gaps are audience numbers, a budget split by eligible cost line, past sponsors, results of an earlier edition, a letter from a partner or venue, and a named buyer.
 
+**A name whose earlier outcome was `won`:** look in `past/*/applications/<id>/`. Until its `after/` folder holds the thanks and the fulfilment report, both approved by Justin under `## Handover` in `steps.md` there, the gap comes first in this cell: "No thanks or report sent for the last edition. No new pitch before that." The pitch can be picked, but it is not written until this is closed.
+
 For each gap say what would close it, who has to do it and by when: "No audience count. Ask the venue for last year's gate figure by 2027/01/15." If there is none, write `none`.
 
 For loans this column also carries the guarantee, every time, before anything else: `Personal guarantee: yes`, `no` or `unknown, ask the lender`. A guarantee puts Justin's own property at risk, so he has to see it before he picks, not in the paperwork.
@@ -134,24 +138,24 @@ Justin can overrule a `do not bid` by saying how the gap will be closed. Nobody 
 
 ### The route
 
-The `Route` cell says what is written first. It is a different question from `Bid?`: that cell says whether to go for the lead, this one says how to begin.
+The `Route` cell says what is written first. It is a different question from `Bid?`: that cell says whether to go for the lead, this one says how to begin. A row can be `yes` with the route `enquiry first`, or `ask first: <question for Justin or the lender>` with the route `direct`.
 
 - **`direct`:** the full application or pitch. This is the normal route, and the one for vendors and for small or local sponsors when an offer is on file.
-- **`ask first`:** a short enquiry or message comes first, and the full text only after the answer. Propose it when:
+- **`enquiry first`:** a short enquiry or message comes first, and the full text only after the answer. Propose it when:
   - a criterion is `unknown` and only the funder can settle it
   - the funder invites enquiries, or asks for a letter of inquiry
   - the lead is a sponsor or partner that is large, or cold with no warm path, or the offer would have to be made for it
 
 If the funder bans AI-written answers, propose `direct`: the writer then prepares a brief, with the open questions in it, and Justin writes any enquiry himself.
 
-Asking first costs time. Add the wait for an answer to `Money lands`, and if the lead then comes too late, say so and propose `direct`. For a row with `do not bid`, write `none`. Say in `## Why` what made you propose `ask first`. Justin picks the route together with the lead.
+An enquiry costs time. Add the wait for an answer to `Money lands`, and if the lead then comes too late, say so and propose `direct`. For a row with `do not bid`, write `none`. Say in `## Why` what made you propose `enquiry first`. Justin picks the route together with the lead.
 
 ## 4. Order the rows
 
 1. Warm leads first: a named person who can introduce the project, or a buyer who already knows Justin. They rank above a bigger lead approached cold, because a message that gets read is worth more than a larger sum in one that does not.
 2. Then the rest by chance. At the same chance, `ecosystem` before `cold`, then the larger amount.
 3. Loans after money that does not have to be paid back, cheapest true cost first.
-4. `ask first` rows after the `yes` rows, and `do not bid` rows last.
+4. Rows whose `Bid?` cell says `ask first: <question>` go after the rows that say `yes`, and rows that say `do not bid` go last. The `Route` cell does not change the order.
 
 ## 5. Write `plan.md`
 
@@ -222,7 +226,7 @@ Only when `{funding_dir}/own-audience.md` exists. Say for each platform what cou
 
 Then the "Already in play" and "On hold" lists, if there is anything for them.
 
-Then a short list **"Next edition"**: every row in `rejected.csv` whose reason starts "too late:", and every lead a researcher reported as too late. For each, say when to approach it, from its lead file (`budget_cycle`, `notice_needed_days`, next round) or the reason: "Example Drinks Co: budgets are set each October, so write in September 2027." If nothing says when, write "date not known". Leave the list out when it is empty.
+Then a short list **"Next edition"**: every row in `rejected.csv` whose reason starts "too late:", in capitals or not, and every lead a researcher reported as too late. For each, say when to approach it, from its lead file (`budget_cycle`, `notice_needed_days`, next round) or the reason: "Example Drinks Co: budgets are set each October, so write in September 2027." If nothing says when, write "date not known". Leave the list out when it is empty.
 
 Then a section `## Why`, with one entry per row, in the same order: the lead's deadline (`2027/01/31`, `rolling` or `unknown`), the reason for the chance, what makes this lead worth or not worth the work, and anything in the record still `unknown` that matters.
 
@@ -249,7 +253,7 @@ A link to `plan.md` is not enough. Then end your turn and wait. Silence is not a
 
 When he answers, only the main session updates the tracker, with `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}"` in front of each command:
 
-- Picked: `tracker.py status <id> picked --note "route: direct"`, or `--note "route: ask first"`. The note is how later steps and later runs know the route. The checker's reason that it replaces stays in `_check.json`.
+- Picked: `tracker.py status <id> picked --note "route: direct"`, or `--note "route: enquiry first"`. The note is how later steps and later runs know the route. The checker's reason that it replaces stays in `_check.json`.
 - Own-audience money: it has no tracker row. Write `Picked by Justin, <date>` beside the platform in `plan.md`, and start its writer.
 - Turned down, a `do not bid` he accepts, or a passed deadline he agrees to drop: `tracker.py status <id> no_bid --note "<reason>, Justin <date>"`
 - Not mentioned, or "later": leave it at `checked`, so the next plan shows it again.

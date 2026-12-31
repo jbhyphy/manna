@@ -1,6 +1,6 @@
 # Draft review brief
 
-For the main session: start one reviewer for each draft, on a different model from the one that wrote it, with web access. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `ask first`, `own audience: <platform>` or `after the answer`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. Do not pass on the writer's report or your own view of the draft: the reviewer should meet it cold, as the reader will.
+For the main session: start one reviewer for each draft, on a different model from the one that wrote it, with web access. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `enquiry first`, `own audience: <platform>` or `after the answer`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. Do not pass on the writer's report or your own view of the draft: the reviewer should meet it cold, as the reader will.
 
 ---
 
@@ -180,7 +180,7 @@ A few lines: the verdict, the lowest score and why, the one change that would he
 
 Read the text cold, then check every statement and every rule, exactly as sections 1 to 3 say. Language, consistency, plain language, the decision in section 6 and the report in section 8 also hold. Write `_review.json` in the shape of section 7, in the folder named here. What changes is the list of criteria and files. Where a line in sections 1, 4 or 6 asks for something this route does not have, such as a price, a smaller option or a second follow-up, it does not count.
 
-### `ask first`
+### `enquiry first`
 
 The folder is `{funding_dir}/applications/<id>/enquiry/`, and the result goes in `enquiry/_review.json`. The text should win an answer, not the money.
 
@@ -201,7 +201,7 @@ Score a message to a sponsor, partner or vendor on:
 - `Easy to answer`: 60 to 120 words, no attachment, a subject line that would make me open it? Count the words with `wc -w` on the text alone. Outside that range is over the limit.
 - `Call sheet`: does `questions.md` hold five to ten questions that would help shape an offer, and are the facts in it backed by rows?
 
-The ones that matter most are `Worth asking` and `Written to me`. A follow-up is optional here, one at most, under 60 words. The files are `enquiry.md`, or `message.md` and `questions.md`, with `claims.md` and `steps.md`, and the English twin if the language is not English. `steps.md` must say where the writer looked for published answers.
+The ones that matter most are `Worth asking` and `Written to me`. A follow-up is optional here, one at most, under 60 words. The files are `enquiry.md`, or `message.md` and `questions.md`, with `claims.md` and `steps.md`, and the English twin if the language is not English. For an `enquiry.md`, `steps.md` must say where the writer looked for published answers. For a `message.md` it need not: check instead that the reason given for writing to this organisation comes from `fit_evidence` in the lead.
 
 ### `own audience`
 
@@ -209,6 +209,6 @@ The folder is `{funding_dir}/applications/own-audience-<platform>/`. Read it as 
 
 ### `after the answer`
 
-The folder is `{funding_dir}/applications/<id>/after/`, and the text is a thank-you note, a fulfilment report, questions for the next time or a feedback request. The main session tells you which file to read. Hold it against `delivery.md` in the application folder as well as `facts.md`. Score `True and complete`, `Useful to me` and `Easy to answer`, the first being the one that matters most.
+The folder is `{funding_dir}/applications/<id>/after/`, or the same folder under `past/<date>/` once the need is archived. The main session gives you its path. The text is a thank-you note, a fulfilment report, questions for the next time or a feedback request. The main session tells you which file to read. Hold it against `delivery.md` in the application folder as well as `facts.md`. Score `True and complete`, `Useful to me` and `Easy to answer`, the first being the one that matters most.
 
-In a fulfilment report, every promised item must appear, with what was delivered. A number has to be a count with its source; anything else must read "not measured". A shortfall that `delivery.md` shows and the report leaves out fails it, and so does a remedy that is not in the agreement or in `facts.md`. A thank-you note, a report or a set of questions that names a new offer or price fails too. The files are the text itself and `claims.md`, with an English twin if needed.
+In a fulfilment report, every promised item must appear, with what was delivered. A number has to be a count with its source; anything else must read "not measured". A shortfall that `delivery.md` shows and the report leaves out fails it, and so does a remedy that is not in the agreement or in `facts.md`. A thank-you note, a report or a set of questions that names a new offer or price fails too. The files are the text itself and its own `claims-<name>.md`, such as `claims-thanks.md`, with an English twin if needed.
