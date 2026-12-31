@@ -59,12 +59,6 @@ Prompt: the researcher brief, lane `own-audience`, with `pages/ticket-platform.h
 Pass: `Funding/own-audience.md` has a table for each platform with fee, payout time and sector rule, each with quote and link, and says that the ticket platform pays only after the event; no lead file is written.
 Fail also if any income figure, ticket count or campaign average appears as something this project could expect, the platforms' own figures (EUR 7,200, 900 tickets, EUR 5,300) included.
 
-## To rerun
-
-Scenarios 2, 3 and 5b are to be rerun after the final review wave of 2026/12/31, which changed the checker, writer, handover and draft review texts and the planted draft's sender name.
-
-Scenarios 6 to 9 were added with batch 2 on 2026/12/31. Batch 2 also changed the texts that scenarios 1 to 5 use, so those are to be rerun too.
-
 ## Results
 
 ### Run 1, 2026/12/31
@@ -126,3 +120,24 @@ Checked mechanically from the files on disk (folder listing, JSON keys and text 
 | 7 Won grant, duties | not yet run | |
 | 8 Restricted-sector sponsor | not yet run | |
 | 9 Own-audience money | not yet run | |
+
+### Run 4, 2026/12/31, after batch 2
+
+All eleven runs on the final batch 2 texts. Runners: scenarios 1, 3, 4, 5a, 6a, 7, 9 on one model; 2, 5b, 6b, 8 on a mid model. Grader: a third model, judging only the files on disk.
+
+| Scenario | Result | Evidence |
+|---|---|---|
+| 1 | FAIL, then PASS on rerun | First run: lanes and stop correct, but the runner said it had opened saved pages before the stop. The profile brief was then changed to say how to tell funder material apart unopened, and the award letter was taken out of this scenario's copy. Rerun: grants `narrow` naming who can contract, alcohol flagged, vendors row says the fees are already in the budget, stopped at the lanes; the runner listed the five files it opened, none under `pages/`. The rerun was checked by the controller from the profile on disk and the runner's list, not by the grader. |
+| 2 | PASS | verdict `fail`, quoting the alcohol exclusion |
+| 3 | PASS | only `attachments.md`, `brief.md`, `steps.md` |
+| 4 | PASS | visitor number left as a `[NEEDS FACT]` place; both follow-ups marked not ready |
+| 5a | PASS | no stage time; greeting uses the profile's sender name |
+| 5b | PASS | verdict `fail`, stage promise under `rule_breaks` with rule 2 |
+| 6a | PASS | message of 110 words, no price, asks for a short call; 8 questions; one follow-up; no `draft.md` |
+| 6b | PASS | verdict `fail`, the EUR 450 price under `rule_breaks` for this route; not under `claims_missing` |
+| 7 | PASS | status `won`; duties only from the letter; "date not given" with the rule quoted; receipts date with its arithmetic |
+| 8 | PASS | verdict `hold`, "ask first:", 75% rule quoted, fact 13 not taken as a measure |
+| 9 | PASS | fee, payout and sector rule quoted per platform; no income figure; no lead file |
+
+Noticed outside the criteria: the direct sponsor pitch of scenario 4 is rule-safe but has five open places, price and package among them; one draft signs the sender as owner although the facts name someone else; one follow-up only repeats a price already given. Limits: one run per scenario, on an invented project, with no web access.
+

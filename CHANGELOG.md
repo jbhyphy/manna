@@ -30,3 +30,4 @@
 - After the last re-review: the plan goes to another model only with the owner's private details replaced by labels; leads at `picked` are resumed only after the profile is confirmed and never across a new need; a correction rejects picked or drafted leads only after the owner confirms it; a reopened source that now shows a closed round sends the lead back to the checker.
 - Renamed the skill from funding-finder to Manna.
 - First public version.
+- Batch 2 review fixes: a new round never risks a recorded loss, the enquiry-first route is also read from the lead's folder, the thanks-before-next-pitch rule covers sponsors, partners and vendors only, saved funder material is told apart unopened. All eleven behaviour scenarios run on the final text.
