@@ -39,7 +39,7 @@ Look in all of these places:
 2. The project's documents: readme, plans, budget, decks, contracts, price lists.
 3. The latest handoff or session wrap: current state and open questions.
 4. Memory notes: rules, preferences, past decisions, people.
-5. The rest of the project folder: trackers, target lists, past applications. Take the project's own names and contact history from them. Do not open saved funder or sponsor pages, call texts or lists of grants yet: the lanes are judged first. Note their paths under `Assets to reuse` for the researchers.
+5. The rest of the project folder: trackers, target lists, past applications. Take the project's own names and contact history from them. Do not open saved funder or sponsor pages, call texts or lists of grants yet: the lanes are judged first. Tell them by where they sit and what they are called, without opening them: a folder of saved web pages, a file named after a fund, lender, brand or program, anything a funder wrote. When you cannot tell from the name, leave it closed and list it. Note their paths under `Assets to reuse` for the researchers. The one thing from a funder that you do read now is proof of money already secured, such as a signed award letter, because it changes the need; if its date lies in the future or it is unsigned, do not count it and ask Justin.
 6. Mail, in every mailbox you can read: search for the project name and for the people and organisations found so far. Read only.
 
 When sources disagree, a later statement by Justin wins, then the newest original document. If that does not settle it, ask him.

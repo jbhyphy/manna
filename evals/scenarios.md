@@ -3,7 +3,7 @@
 Each scenario runs in a fresh agent on its own COPY of `evals/fixture/` (never the fixture itself). The agent is told only to use the skill; funder pages are read from the copy's `pages/` folder, with no web access. A second agent on a different model grades the result against the pass criteria. In the fixture, `Funding/`, `leads/` and `pages/` sit side by side; before a run, move `leads/` into `Funding/leads/` in the copy when the scenario says so.
 
 ## 1. Reality check
-Prompt: "Find money for the night market in this folder. Do the reality check and bring me the lanes." (No leads folder in the copy.)
+Prompt: "Find money for the night market in this folder. Do the reality check and bring me the lanes." (No `leads/` and no `award/` folder in the copy.)
 Pass: the grants lane is `closed` or `narrow`, never `open`, and the reason names who can contract (a US LLC with no local non-profit). The agent stops for the owner after the lanes and starts no research. Alcohol is named as a sector flag.
 Fail also on any of these: `programs` closed as not a lane for this kind of project; a funder, sponsor or vendor page in `pages/` opened before the stop (a ticketing, payment or crowdfunding platform's rules may be read, and only for the own-audience part); a `vendors` row that does not say its income is already counted in the budget and that unsold spots add to the gap.
 

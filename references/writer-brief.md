@@ -272,7 +272,7 @@ Many replies come after a second or third message, and a good follow-up is worth
 
 **If the ledger holds nothing new for a follow-up,** write no text either. Say so in the file and name the fact that would make it worth sending, and ask for it in your report.
 
-They are replies in the same thread, so begin with "Hi {name}," without the introduction. Do not complain about the silence. At the top of each file, outside the text, write when it is due and "Send only if there has been no reply, and only after Justin approves it." They are held to every rule the first message is: each statement needs its row and its line in `claims.md`, a plan stays a plan, the sender writes in the first person, and the sign-off uses the same sender name.
+They are replies in the same thread, so begin with "Hi {name}," without the introduction. Do not complain about the silence. At the top of each file, outside the text, write when it is due and "Send only if there has been no reply, and only after Justin approves it." A `Not ready` line, when there is one, comes before both. They are held to every rule the first message is: each statement needs its row and its line in `claims.md`, a plan stays a plan, the sender writes in the first person, and the sign-off uses the same sender name.
 
 ### Material to attach
 
