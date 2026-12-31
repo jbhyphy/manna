@@ -14,6 +14,8 @@ CRITERION_STATUSES = ("met", "not_met", "unknown")
 PATHS = ("warm", "ecosystem", "cold")
 GUARANTEE = ("yes", "no", "unknown")
 AI_ANSWERS = ("allowed", "banned", "unknown")
+UNSOLICITED = ("yes", "no", "unknown")
+TERMS = ("payment", "reports", "security", "clawback")
 PLACEHOLDERS = ("tbd", "todo", "?", "n/a", "xxx", "placeholder")
 
 
@@ -88,6 +90,29 @@ def _loan_terms(errors, terms):
     _choice(errors, terms.get("personal_guarantee"), "loan_terms.personal_guarantee", GUARANTEE)
 
 
+def _funder_terms(errors, record):
+    """The optional fields on how the funder works. Each is checked only when present."""
+    if "notice_needed_days" in record:
+        days = record["notice_needed_days"]
+        whole = isinstance(days, int) and not isinstance(days, bool)
+        if days is not None and not (whole and days >= 0):
+            errors.append("notice_needed_days: must be an integer of 0 or more, or null")
+    if "budget_cycle" in record:
+        _text(errors, record["budget_cycle"], "budget_cycle")
+    if "unsolicited" in record:
+        _choice(errors, record["unsolicited"], "unsolicited", UNSOLICITED)
+    if "terms" in record:
+        terms = record["terms"]
+        if not isinstance(terms, dict):
+            errors.append("terms: must be an object")
+            return
+        for key, value in terms.items():
+            if key in TERMS:
+                _text(errors, value, f"terms.{key}")
+            else:
+                errors.append(f"terms.{key}: unknown key (use {', '.join(TERMS)})")
+
+
 def validate(record):
     """Return every problem with a lead record. An empty list means it is valid."""
     if not isinstance(record, dict):
@@ -151,6 +176,7 @@ def validate(record):
         _loan_terms(errors, record.get("loan_terms"))
 
     _choice(errors, record.get("ai_written_answers"), "ai_written_answers", AI_ANSWERS)
+    _funder_terms(errors, record)
 
     sources = record.get("sources")
     has_primary = False

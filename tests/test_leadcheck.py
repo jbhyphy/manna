@@ -204,6 +204,76 @@ def test_bad_value_named(key, value):
     assert has(r, key)
 
 
+FUNDER_TERMS = {
+    "payment": "80% at signing, 20% after the final report",
+    "reports": "Final report within 60 days of the event",
+    "security": "Bank guarantee for the advance",
+    "clawback": "Unspent money is paid back",
+}
+
+
+def test_optional_funder_fields_may_be_absent():
+    r = good()
+    assert not {"notice_needed_days", "budget_cycle", "unsolicited", "terms"} & set(r)
+    assert validate(r) == []
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("notice_needed_days", 0),
+        ("notice_needed_days", 90),
+        ("notice_needed_days", None),
+        ("budget_cycle", "Budgets are set each October"),
+        ("budget_cycle", "unknown"),
+        ("unsolicited", "yes"),
+        ("unsolicited", "no"),
+        ("unsolicited", "unknown"),
+        ("terms", FUNDER_TERMS),
+        ("terms", {"reports": "One page report"}),
+        ("terms", {}),
+    ],
+)
+def test_optional_funder_field_accepted(key, value):
+    r = good()
+    r[key] = value
+    assert validate(r) == []
+
+
+@pytest.mark.parametrize(
+    "key,value,named",
+    [
+        ("notice_needed_days", -1, "notice_needed_days"),
+        ("notice_needed_days", True, "notice_needed_days"),
+        ("notice_needed_days", False, "notice_needed_days"),
+        ("notice_needed_days", 30.0, "notice_needed_days"),
+        ("notice_needed_days", "90", "notice_needed_days"),
+        ("budget_cycle", None, "budget_cycle"),
+        ("budget_cycle", 10, "budget_cycle"),
+        ("budget_cycle", " ", "budget_cycle"),
+        ("budget_cycle", "TBD", "budget_cycle"),
+        ("unsolicited", None, "unsolicited"),
+        ("unsolicited", True, "unsolicited"),
+        ("unsolicited", "maybe", "unsolicited"),
+        ("unsolicited", ["yes"], "unsolicited"),
+        ("terms", None, "terms"),
+        ("terms", "Paid in advance", "terms"),
+        ("terms", ["payment"], "terms"),
+        ("terms", {"payment": ""}, "terms.payment"),
+        ("terms", {"reports": None}, "terms.reports"),
+        ("terms", {"security": "n/a"}, "terms.security"),
+        ("terms", {"clawback": 5}, "terms.clawback"),
+        ("terms", {"payment": "In advance", "penalty": "None"}, "terms.penalty"),
+    ],
+)
+def test_bad_optional_funder_field_named(key, value, named):
+    r = good()
+    r[key] = value
+    errors = validate(r)
+    assert len(errors) == 1
+    assert errors[0].startswith(named + ":")
+
+
 def test_no_amount_needs_no_currency():
     r = good()
     r["gives"] = {"kind": "in_kind", "amount_min": None, "amount_max": None}
