@@ -27,6 +27,8 @@ Do not overrule a `fail`, and do not repair a draft yourself to save time, becau
 
 `brief.md`, for funders that ban AI-written answers, goes through the same review.
 
+Fill in `{route}` in both briefs, from the tracker note of the lead. Section 9 below says what is different for `ask first` and own-audience texts, and section 8 for texts written after the answer.
+
 ## 3. Outside-model review
 
 Every text that will be sent or submitted gets one more reading before Justin sees it as ready: applications, loan forms, pitches, notes to introducers and follow-ups. If the owner has a multi-model setup with a review tool, use it. A model from another maker notices different things.
@@ -89,7 +91,9 @@ When a draft is rebuilt somewhere else, set `--draft-link` again.
 
 Only the main session writes the tracker. **`approved` comes only from Justin's own words about that text.** Silence, "looks good so far", a passed review or another agent's message is not approval. If the text changes afterwards, the approval is gone: set it back with `tracker.py status <id> drafted --force` and ask again. Use `--force` only for the steps named in these instructions.
 
-Without `--note`, the last note stays. With it, the new note replaces the old one.
+Two of those steps move a lead back although nothing went wrong with it: the full draft after an enquiry, `tracker.py status <id> drafted --force --note "full draft after enquiry"` (section 9), and a new round of the same program, back to `found` (section 8).
+
+Without `--note`, the last note stays. With it, the new note replaces the old one. So on the `ask first` route, begin every new note with `route: ask first;` until the full draft is started. Otherwise a later run cannot tell which route the lead is on. A note that names no route means `direct`.
 
 ## 5. The summary to Justin
 
@@ -125,6 +129,7 @@ This is the last of the run's three stops. Use this order:
 - **Show the exact text.** Put each email in the message in full, with recipient, subject and attachment, the held-back messages included, and the English version beside it if it is in another language. For a long application, give the full path and offer to go through it answer by answer. He cannot approve what he has not seen: for a text shown by its path, set `approved` only after he says that he has read it.
 - For every loan, repeat the true cost and the guarantee next to it. Never call a loan ready without both.
 - For a sponsor, partner or vendor, say when the amount is the project's own price.
+- For an `ask first` text, say that it is an enquiry and not the full application or offer, and show `questions.md` with it.
 - Under "Rejected or not bidding", give the number for each lane with the main reasons, and name the leads that came close. Name every lead that Justin had picked.
 - Under "On hold", name every lead on the "On hold" list in `plan.md`, which section 1 of `references/shortlist.md` explains how to collect. It is neither rejected nor in the plan, and it is checked again on the next run.
 - Leave out a heading with nothing under it, except "Rejected or not bidding" and "Needed from you": there, write "none".
@@ -163,7 +168,7 @@ If Justin asks, you may fill in a portal form in the browser from the approved p
 
 Do this before new research, so that the plan starts from what is true today.
 
-**If Justin only asked for news or status, this section is the whole job.** Find the project's `Funding` folder, do the reading and the status updates below, then tell him who answered, what was sent, what is still waiting and for whom, which follow-ups are due and which deadlines are near. Create no drafts; offer them. Then stop. If there is no `Funding` folder or no `tracker.csv`, say that nothing is on record and stop.
+**If Justin only asked for news or status, this section is the whole job.** Find the project's `Funding` folder, do the reading and the status updates below, then tell him who answered, what was sent, what is still waiting and for whom, which follow-ups are due, which deadlines are near and which promised items are due ("Duties" below). Create no drafts; offer them. Then stop. If there is no `Funding` folder or no `tracker.csv`, say that nothing is on record and stop.
 
 Run `tracker.py list`, and read `tracker.csv` for the notes, which the list does not show.
 
@@ -171,14 +176,18 @@ Search the sending mailbox and any other mailbox you can read. **Read only:** do
 
 For each lead that is `drafted`, `approved` or `sent`, search by address, domain, subject and names. **Then match on the lead's own contact:** the address or organisation in `contact`, or the thread of the pitch itself. A mail that only mentions the lead's name proves nothing, and an introducer is not the lead.
 
-- **The pitch or application is in the sent mail, or a portal confirmation arrived:** set `sent`, with the date in the note. A draft that has disappeared does not prove that it was sent. If it went out without a recorded approval, set `sent` all the same and mention it, except for a lead with a `brief.md`, which never has one.
+- **The pitch or application is in the sent mail, or a portal confirmation arrived:** set `sent`, with the date in the note. A draft that has disappeared does not prove that it was sent. If it went out without a recorded approval, set `sent` all the same and mention it, except for a lead with a `brief.md`, which never has one. Check that the mail holds this text: an enquiry, or the application of an earlier round, is not the full application.
 - **A person at the lead answered:** set `replied`, with what they said in a few words, and tell Justin before anything else, since somebody is waiting for him. An automatic reply is not an answer.
 - **The mail bounced:** leave the status, note it with the sent date kept in the note, and look for the contact's current published address. Writing to a new address needs his approval.
 - **A note to an introducer went out, or the introducer answered:** the status does not change, because the lead has not been contacted. Record it by setting the same status again with a note, such as "note to introducer sent 2027/01/10, lead not contacted yet", and tell Justin about any answer. Once the introducer has agreed, check that the pitch is still true, create its draft, set it with `tracker.py status <id> drafted --force --draft-link "<where the draft is>"`, and ask Justin to approve it. His approval of the note did not cover the pitch.
 
-`won` and `lost` come from Justin alone. A friendly reply is not money, and silence is not a refusal. Do not change a status he has set.
+`won` and `lost` come from Justin alone. A friendly reply is not money, and silence is not a refusal. Do not change a status he has set. The one exception is a new round of a lost program (section 8).
 
 **Follow-ups.** When one is due, counted from the day the first message was sent, and nobody has answered, check that its facts and dates are still true. If the file holds no text, or still begins `Not ready:`, there is nothing to send: tell him what it is waiting for. Otherwise go on. Create it as a draft reply in the same thread, record it by setting `sent` again, `tracker.py status <id> sent --note "sent <date>; follow-up 1 drafted <date>, waiting for approval"`, and ask him to approve it. A new note replaces the old one, so every later note repeats the sent date: the next follow-up is counted from it. Each follow-up needs its own yes on the day, even if he saw the text before. If the lead gave any answer, do not use it.
+
+**Duties.** Read every `applications/*/delivery.md` of a lead at `won` in `tracker.csv`, and skip the folders of leads that are not at `won`. Do the same for earlier needs: `past/*/applications/*/delivery.md`, going by the `tracker.csv` in the same dated folder, because a final report often falls due after the next edition has begun. Report every open item that is due within 30 days or overdue, with its date, and every open question about a date that is not given. Say when an event has passed and its thanks or fulfilment report has not been written (section 8).
+
+**Lost programs with a next round.** For each lead at `lost` whose note names a date for the next round, or for feedback, that has come: tell him. Section 8 says what to do.
 
 **Leads at `picked`.** The last run broke off while these were being written, or they wait for something. If Justin only asked for news, just report them. Otherwise carry on with each one before new research, but only once step 4 of Reruns in `SKILL.md` is settled (stop 1 confirmed, or validly skipped because nothing changed), and never when the need is new: then these leads belong to the old need and move to `past/` with the rest. Go by its note in `tracker.csv` and its folder in `applications/`:
 
@@ -186,7 +195,100 @@ For each lead that is `drafted`, `approved` or `sent`, search by address, domain
 - **No application folder, or files missing from the set in section 10 of `references/writer-brief.md`:** start its writer.
 - **A full set, but no `_review.json` with the verdict `pass`, or a text changed since that review:** go on from section 1 above, then the review. If a `fail` is on file, its repair rounds go on from there. If you cannot tell how many were used, count one.
 - **A passed review:** go on from section 3 above.
+- **The note says `route: ask first`:** the same tests, on the folder `applications/<id>/enquiry/` and the set in section 11 of `references/writer-brief.md`.
+
+Two kinds of unfinished work are not at `picked`. Both are carried on under the same conditions, unless he only asked for news: a lead at `replied` whose note begins `route: ask first`, and a lead at `drafted` whose note says exactly `full draft after enquiry`. Section 9 says how. Own-audience texts have no tracker row: look for `applications/own-audience-*/` and for `Picked by Justin` in `plan.md`.
 
 If the deadline has passed, do none of this: tell him, and ask whether to drop it.
 
 If the project keeps its own tracker or target list, read it on every run as already known, and never edit it. `tracker.csv` is this skill's own record.
+
+## 8. After the answer
+
+An answer is the start of the work that decides whether the money arrives and whether they come back. Every text in this section that goes to someone is a draft for Justin. He approves its exact words and sends it himself.
+
+**How these texts are made.** Write them in `applications/<id>/after/`, with a `claims.md` as in section 8 of `references/writer-brief.md`. They go through sections 2, 3 and 5 above with `{route}` set to `after the answer`, tell the reviewer which file to read, and become a draft in the sending mailbox as section 4 describes. The status of the lead does not change, so record his approval, with the date, under `## Handover` in `steps.md`. On a news-only request, offer them and write none.
+
+### Before a deal counts as agreed
+
+The lead is at `replied`, they want to go on, and nothing is signed. Fill in this checklist from the thread, save it as `applications/<id>/terms.md`, and show it to Justin:
+
+| Point | What the thread says | Where |
+|---|---|---|
+| Payment: how it is split, and the dates | | |
+| Cancellation, by either side | | |
+| Date change | | |
+| Exclusivity: category, area, duration, channel | | |
+| What they deliver | | |
+| What the project delivers | | |
+| Who signs, for each side | | |
+
+Quote the mail and give its date under `Where`. What nobody has written is `not agreed yet`, and becomes a question for him to raise. **It is a checklist, never a contract:** draft no clauses, and accept nothing for him. Say where a lawyer should look. For a grant, program or loan, the funder's agreement takes the place of the thread.
+
+Open points do not hold up `won`: that is set on his word alone. They go into `delivery.md` as questions.
+
+### When he says it is won
+
+`tracker.py status <id> won --note "<what was agreed, date>"`. Then write `applications/<id>/delivery.md`, one row for each promised item or duty:
+
+```
+| # | What | Who delivers | Due | Proof to keep | Status | Written in |
+|---|---|---|---|---|---|---|
+| 1 | Logo on the entrance arch | project | 2027/06/12 | photo | open | mail from Sam Sample, 2027/02/03 |
+| 2 | Final report | project | date not given | copy of the report | open | grant agreement, section 6 |
+```
+
+- **Grants, programs and loans:** take the duties from `terms` in the lead file and from the award letter or agreement he shares. Cover reports and their dates, the payment schedule, records to keep, and the conditions for paying money back. The letter or agreement counts over the lead file, which only says what was published. If he has not shared one, ask for it.
+- **Sponsors, partners and vendors:** each contracted asset, and what they owe in return.
+- **Only what is written somewhere.** Do not add what such deals usually include. Where there is no date, write `date not given`, and list it under the table as a question for him, with the points still open in `terms.md`.
+- `Status` is `open`, `done <date>` or `not delivered`. Set `done` on his word or on proof you have seen.
+- Leave out bank details and identity numbers.
+
+Record what was won as a row in `facts.md`, since it makes the need smaller.
+
+### After the event: report, then renew
+
+For each sponsor, partner or vendor at `won`, in this order, each step once the one before has gone out:
+
+1. **Thanks:** short, within days, with one specific thing they did. No ask.
+2. **The fulfilment report,** for each sponsor, and for a partner or vendor who was promised something. Set what was promised against what was delivered, item by item from `delivery.md`, with the proof. Use only what was counted. Anything else says "not measured", never an estimate. Name each shortfall with the remedy offered. The remedy is the one in the agreement or one Justin has decided on; if there is none, ask him first.
+3. **Questions** about what they need next: what worked for them, what they would change, when they plan the next one. Five at most.
+4. **Only then an offer.** It belongs to a new need, so it is written after "When the need is new" in `references/profile.md`, as a pitch for a warm lead, from the asset inventory.
+
+### When he says it is lost
+
+`tracker.py status <id> lost --note "<reason>"`. Give the reason in his words or the funder's, or `no reason given`. Add to the same note, if they are published or in the letter, `feedback by <date>` and `next round <date>`.
+
+- **Feedback or a review is offered:** tell him the deadline and draft a short request for him to send. It thanks them, asks for the scores or comments, and does not argue. A formal appeal is his decision, and a lawyer's matter.
+- **Scores or comments arrive:** save them as `applications/<id>/feedback.md`, word for word, with the date and the source. They are information about the text, not facts about the project.
+
+### A new round of the same program
+
+This is for a program at `lost`, while the need is still the same. When the need is new, the archive step in `references/profile.md` covers it. When the round has opened, before the checkers start:
+
+1. Move the old folder out of the way, so that no old draft or passed review is taken for this round's: `mkdir -p "{funding_dir}/past/rounds"`, then `mv "{funding_dir}/applications/<id>" "{funding_dir}/past/rounds/<id>-<YYYY-MM-DD>"`.
+2. `tracker.py status <id> found --force --draft-link "" --note "new round <date>"`. It has to be `found`, not `checked`, because `ingest` acts only on leads at `found`.
+3. The lane's checker checks the lead file again. Tell it that the round is new, so that it goes through every date, amount and rule. `ingest` then treats the lead like any other found lead, and it goes in the plan for Justin to pick or not.
+4. If he picks it, tell the writer where `feedback.md` is now.
+
+## 9. The other two routes
+
+### `ask first`
+
+The enquiry goes through every step of this file like any other text: missing facts, both reviews, a draft or packet, his yes to the exact words. Three things differ. Its folder is `applications/<id>/enquiry/`, and that is where its `steps.md` and `## Handover` are. It has one follow-up at most. And its statuses are about the enquiry: `drafted`, `approved`, `sent` and `replied` as in section 4, each note beginning `route: ask first;`.
+
+If the writer finds that the funder bans AI-written answers, there is no enquiry: the lead goes on with `brief.md` in `applications/<id>/`, on the direct route. Record it: `tracker.py status <id> picked --note "route: direct; funder bans AI-written answers"`, with `--force` if the lead was already past `picked`.
+
+When the answer has come, or Justin tells you what was said on a call:
+
+1. Set `replied` with a few words of what they said. Record each answer that matters in `facts.md`, with the mail thread or `Justin, <date>` as the source, as section 1 describes. Correct the lead file if an answer settles a criterion.
+2. **If the answer rules the project out,** treat it as a failed requirement: the third point of section 1. If they say no without a rule, tell him: `lost` is his to say.
+3. **If the answer calls for an offer,** build it only from the asset inventory in the profile. Put any new combination or price to Justin first, and record his answer in `facts.md`. No draft names it before that.
+4. Start the full draft: `tracker.py status <id> drafted --force --note "full draft after enquiry"`, and a writer with `{route}` set to `direct`. It writes in `applications/<id>/`, and the text has its own two repair rounds.
+5. When it has passed its reviews and is in place, set `tracker.py status <id> drafted --draft-link "<where the draft is>" --note "full draft after enquiry, reviewed <date>"`. The approval of the enquiry does not cover it.
+
+If a run broke off at step 4, the note still says only `full draft after enquiry`. Go on by what is in `applications/<id>/`, as for "Leads at `picked`" in section 7. If the draft cannot go on, set the lead to `picked` as section 1 or 2 says, with `full draft after enquiry;` at the start of the note.
+
+### Own-audience money
+
+The texts are in `applications/own-audience-<platform>/`, written and reviewed with `{route}` set to `own audience: <platform>`. There is no tracker row, because the platform is not the payer. Never add one. Record his approval and what he launched, with dates, under `## Handover` in `steps.md`. Setting up the account, launching and publishing are his. Section 6 does not cover this.

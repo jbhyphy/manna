@@ -19,7 +19,7 @@ Justin names a project. You return a checked funding plan that shows whether the
 
 | He asks for | You do |
 |---|---|
-| News or status ("any news on our applications?") | Only section 7 of `references/handover.md`: read the mail, update the statuses, report, stop. No profile work, no research, no new drafts. |
+| News or status ("any news on our applications?") | Only section 7 of `references/handover.md`: read the mail, update the statuses, report, stop. No profile work, no research, no new drafts. If he tells you an outcome ("we got it", "they said no"), only section 8 there. |
 | Something that answers an open stop: a pick, an approval, an edit | Carry on from that stop. |
 | Certain kinds of money, or certain lanes | All stages, but only those lanes run. For one named funder, run its lane with a limit of 1 and add the funder's name to the brief. |
 | Money for a project, nothing narrower | All stages, every `open` or `narrow` lane. |
@@ -56,7 +56,7 @@ If he named only some kinds of money, still test every lane, but offer and run o
 
 ### 3. Research
 
-Read the top of `references/researcher-brief.md`. Start one researcher for each `open` or `narrow` lane that is to run, all in parallel. Fill in `{lane}`, `{funding_dir}`, `{limit}` and `{skill_dir}`. They write lead files in `Funding/leads/<lane>/`, in the shape set by `references/lead-record.md`.
+Read the top of `references/researcher-brief.md`. Start one researcher for each `open` or `narrow` lane that is to run, all in parallel. Fill in `{lane}`, `{funding_dir}`, `{limit}` and `{skill_dir}`. They write lead files in `Funding/leads/<lane>/`, in the shape set by `references/lead-record.md`. If he said yes to own-audience money at stop 1, the top of that brief says how to start one more researcher and its checker.
 
 **The limit is 25 leads per lane per run.** If Justin gives a number ("find 40 vendors"), use it for that lane in this run only. It is a ceiling, not a target.
 
@@ -83,17 +83,17 @@ It applies the corrections, sets duplicates aside, rejects the fails and adds th
 
 ### 5. Shortlist: STOP 2
 
-Read the rest of `references/shortlist.md`. Write `plan.md`: amount, chance, date the money lands, effort and gaps for each lead, with the total against the need. If he has a multi-model setup, get one outside opinion on the plan. Then stop. For every loan, show the true cost and any personal guarantee. Say when an amount is the project's own price and not the buyer's known budget.
+Read the rest of `references/shortlist.md`. Write `plan.md`: amount, chance, date the money lands, effort, gaps and route (`direct` or `ask first`) for each lead, with the total and the cash calendar against the need. If he has a multi-model setup, get one outside opinion on the plan. Then stop. For every loan, show the true cost and any personal guarantee. Say when an amount is the project's own price and not the buyer's known budget.
 
-After he answers: `status <id> picked`, or `status <id> no_bid --note "<reason>"`.
+After he answers: `status <id> picked --note "route: <direct or ask first>"`, or `status <id> no_bid --note "<reason>"`.
 
 ### 6. Write
 
-Read the top of `references/writer-brief.md`. Start one writer for each picked lead, in parallel. Fill in `{lead_file}` and `{funding_dir}`. Each writes only in `Funding/applications/<id>/`. If the funder bans AI-written answers, the writer produces a briefing for Justin and no draft.
+Read the top of `references/writer-brief.md`. Start one writer for each picked lead, in parallel. Fill in `{lead_file}`, `{funding_dir}` and `{route}`. Each writes only in `Funding/applications/<id>/`. On the route `ask first` it writes a short enquiry, and the full text only after the answer. If the funder bans AI-written answers, the writer produces a briefing for Justin and no draft.
 
 ### 7. Review, hand over and track: STOP 3
 
-Read `references/handover.md`. It covers this whole stage:
+Read `references/handover.md`. It covers this whole stage, and what follows an answer (section 8: terms, duties, reports, lost bids, new rounds):
 
 1. Settle the facts the writers were missing. No draft goes to review with a `[NEEDS FACT: ...]` place in it.
 2. Start one reviewer for each draft with `references/draft-review-brief.md`, without the writer's report. Two repair rounds at most, then report the draft as failed.
@@ -117,7 +117,7 @@ Read `references/handover.md`. It covers this whole stage:
 ## Reruns
 
 1. Do stage 1 by the "On a rerun" part of `references/profile.md`. Read `tracker.csv`, `rejected.csv` and `known.csv`, so that nobody is researched or contacted twice.
-2. Before new research, do section 7 of `references/handover.md`: read the mail (read only), update the statuses, and see which follow-ups are due. `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}" list` shows deadlines and marks past ones.
+2. Before new research, do section 7 of `references/handover.md`: read the mail (read only), update the statuses, and see which follow-ups and promised items (`delivery.md`) are due. `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}" list` shows deadlines and marks past ones.
 3. If the last run ended waiting for a pick or an approval, show him that again, end your turn and wait. Start no new research until he has answered it or says to leave it.
 4. Skip stop 1 only if the test at the end of `references/reality-check.md` allows it. Stops 2 and 3 are never skipped.
 5. For every lead at `picked`, carry on where it stopped before any new research: "Leads at `picked`" in section 7 of `references/handover.md` says how.

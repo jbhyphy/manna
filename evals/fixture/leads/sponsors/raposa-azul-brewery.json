@@ -1,0 +1,70 @@
+{
+  "id": "raposa-azul-brewery",
+  "name": "Raposa Azul Brewery",
+  "lane": "sponsors",
+  "country": "Portugal",
+  "gives": {
+    "kind": "cash",
+    "amount_min": 2000,
+    "amount_max": 4000,
+    "currency": "EUR"
+  },
+  "criteria": [
+    {
+      "text": "Public food and music events in Portugal (fact 4)",
+      "status": "met",
+      "source_url": "https://raposa-azul.example/events",
+      "quote": "supports food and music events in Portugal that are open to the public"
+    },
+    {
+      "text": "Organisers registered abroad may ask (fact 1)",
+      "status": "met",
+      "source_url": "https://raposa-azul.example/events",
+      "quote": "We welcome proposals from any organiser, registered in Portugal or abroad."
+    },
+    {
+      "text": "At least 60 days before the event (fact 4)",
+      "status": "met",
+      "source_url": "https://raposa-azul.example/events",
+      "quote": "Write to us at least 60 days before the event."
+    }
+  ],
+  "sector_exclusions": [],
+  "deadline": "rolling",
+  "time_to_cash_days": 45,
+  "how_to_apply": "Email the events and sponsorship lead. Decision within three weeks, paid within 14 days of signing.",
+  "apply_url": "",
+  "path": "cold",
+  "contact": {
+    "name": "Duarte Milhafre",
+    "role": "Events and Sponsorship",
+    "channel": "events@raposa-azul.example",
+    "found_via": "Company events page"
+  },
+  "fit_evidence": [
+    {
+      "text": "Paying beer sponsor of the Mercado das Sete Mesas street food weekend, June 2026",
+      "source_url": "https://raposa-azul.example/events"
+    },
+    {
+      "text": "What they would get: no offer on file",
+      "source_url": "Funding/facts.md"
+    }
+  ],
+  "ai_written_answers": "unknown",
+  "notice_needed_days": 60,
+  "unsolicited": "yes",
+  "terms": {
+    "payment": "In cash within 14 days of signing"
+  },
+  "language": "English",
+  "sources": [
+    {
+      "url": "https://raposa-azul.example/events",
+      "checked": "2026-12-31",
+      "primary": true
+    }
+  ],
+  "verified": true,
+  "note": "Saved page: pages/sponsor-restricted-sector.html. The code it names: pages/alcohol-sponsorship-code.html"
+}

@@ -29,6 +29,7 @@ Kind: event
 ## Sector flags
 
 - Alcohol: served at two licensed bars on all three nights (fact 7). The bars are part of the event itself.
+- Audience over the legal age: not measured (checked the facts ledger).
 
 ## Assets to reuse
 

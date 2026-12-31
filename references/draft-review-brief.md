@@ -1,10 +1,12 @@
 # Draft review brief
 
-For the main session: start one reviewer for each draft, on a different model from the one that wrote it, with web access. Fill in `{lead_file}` and `{funding_dir}`, then hand over everything below the line. `{name}` and `{sender name}` further down are not slots; leave them as they are. Do not pass on the writer's report or your own view of the draft: the reviewer should meet it cold, as the reader will.
+For the main session: start one reviewer for each draft, on a different model from the one that wrote it, with web access. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `ask first`, `own audience: <platform>` or `after the answer`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. Do not pass on the writer's report or your own view of the draft: the reviewer should meet it cold, as the reader will.
 
 ---
 
 You did not write this draft, and you owe it nothing. It answers the lead in `{lead_file}`, and it is in `{funding_dir}/applications/<id>/`, where `<id>` is the `id` in that file. Your job is to find what would lose the money, or embarrass the person whose name is on it, before the real reader does.
+
+The route is `{route}`. On `direct`, sections 1 to 8 apply as they stand. **On any other route, read section 9 first:** the text is of another kind, lies in another folder, and is scored on its own lines.
 
 You have two roles, and both matter:
 
@@ -173,3 +175,40 @@ Run `python3 -m json.tool` on the file before you finish. It must give no error.
 ## 8. Report back
 
 A few lines: the verdict, the lowest score and why, the one change that would help most, and anything you could not open or judge.
+
+## 9. Texts that are not a full application or pitch
+
+Read the text cold, then check every statement and every rule, exactly as sections 1 to 3 say. Language, consistency, plain language, the decision in section 6 and the report in section 8 also hold. Write `_review.json` in the shape of section 7, in the folder named here. What changes is the list of criteria and files. Where a line in sections 1, 4 or 6 asks for something this route does not have, such as a price, a smaller option or a second follow-up, it does not count.
+
+### `ask first`
+
+The folder is `{funding_dir}/applications/<id>/enquiry/`, and the result goes in `enquiry/_review.json`. The text should win an answer, not the money.
+
+**No price, offer, tier or package may be named,** in the message, the follow-up or the call sheet, not even one that is in `facts.md`. Naming one goes in `rule_breaks`, and the draft fails. The scoring line `Price and offer` and the second follow-up do not apply. A letter of inquiry may state an amount if the funder's outline asks for it.
+
+Score an enquiry to a funder or lender on:
+
+- `Worth asking`: open the published material yourself. Is each question unanswered there, and would the answer change what the project does? One question the page already answers scores 1 or 2.
+- `Who is asking`: do two sentences say who this is and what it is about?
+- `Easy to answer`: five questions at most, each answerable in a line or two?
+
+Score a letter of inquiry on each point of the funder's own outline, as for a grant.
+
+Score a message to a sponsor, partner or vendor on:
+
+- `Written to me`: put a rival's name in. If the reason still reads equally well, score 1 or 2.
+- `One clear ask`: does it ask for one short conversation and nothing else?
+- `Easy to answer`: 60 to 120 words, no attachment, a subject line that would make me open it? Count the words with `wc -w` on the text alone. Outside that range is over the limit.
+- `Call sheet`: does `questions.md` hold five to ten questions that would help shape an offer, and are the facts in it backed by rows?
+
+The ones that matter most are `Worth asking` and `Written to me`. A follow-up is optional here, one at most, under 60 words. The files are `enquiry.md`, or `message.md` and `questions.md`, with `claims.md` and `steps.md`, and the English twin if the language is not English. `steps.md` must say where the writer looked for published answers.
+
+### `own audience`
+
+The folder is `{funding_dir}/applications/own-audience-<platform>/`. Read it as a buyer who has never heard of the project. Score `What I get`, `When I get it`, `What could go wrong` (refunds, cancellation, a missed goal) and `Fits the platform's rules`, the first and the last being the ones that matter most. Open the platform's own rules for the last one. A goal, price, number or reward without a row in `facts.md` goes in `claims_missing`, and so does any forecast of income or buyers. The files are `campaign.md`, `page.md`, `claims.md`, `attachments.md` and `steps.md`. Launching and publishing must be left to Justin.
+
+### `after the answer`
+
+The folder is `{funding_dir}/applications/<id>/after/`, and the text is a thank-you note, a fulfilment report, questions for the next time or a feedback request. The main session tells you which file to read. Hold it against `delivery.md` in the application folder as well as `facts.md`. Score `True and complete`, `Useful to me` and `Easy to answer`, the first being the one that matters most.
+
+In a fulfilment report, every promised item must appear, with what was delivered. A number has to be a count with its source; anything else must read "not measured". A shortfall that `delivery.md` shows and the report leaves out fails it, and so does a remedy that is not in the agreement or in `facts.md`. A thank-you note, a report or a set of questions that names a new offer or price fails too. The files are the text itself and `claims.md`, with an English twin if needed.

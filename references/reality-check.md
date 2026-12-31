@@ -55,6 +55,7 @@ Compare where the applicant is registered with where the lane's funders need it 
 - Which entries under `Sector flags` do funders in this lane commonly refuse?
 - Does the refusal cover the whole project or only spending on the flagged part? If it covers any connected project, separating the costs does not help.
 - Does the reverse apply: do the project's `Rules`, its venue or its host forbid taking money from the main payers in this lane?
+- For `sponsors` and `vendors`: do the brands the project has in mind include any in a restricted sector (alcohol, cannabis and CBD, gambling, tobacco and vaping, adult)? If the profile says `Audience over the legal age: not measured`, the lane is at most `narrow` for those brands, with the condition "audience age share measured". Write it so that other brands are not held back by it: "Restricted-sector brands only with the audience age share measured; other brands without this condition."
 
 ### Eligible spending
 
@@ -110,13 +111,31 @@ Add this as the last section of `profile.md`, with one row for each of the six l
 | sponsors | closed | Not a lane for this kind of project. | none |
 ```
 
+### Own-audience money
+
+This is not a lane, and it gets no row in the table. Tickets, deposits, pre-orders and reward crowdfunding are money from the project's own buyers, so no funder can be researched and any amount would be a guess. It still matters, because it can arrive before other money does.
+
+Go by what the profile says the project sells, and decide whether it could take money from its own buyers before `Date needed`: advance tickets, deposits, pre-orders or reward crowdfunding.
+
+- **Apply the sector filter here too.** If there is a sector flag, the payment processor, ticketing platform and crowdfunding platform can each refuse it. For the ones the project already uses, read their own published rules, and give the link and quote. This is the one thing you may open on the web before the stop: it is not a search for funders, and nothing about the project goes into it. Do not look for other platforms yet. If you cannot read the rules, or no platform is chosen, say so.
+- **Say if the budget already counts it.** Ticket or vendor income that is in the budget does not reduce the need. Taking it earlier only changes when it arrives.
+- **Give no amount.**
+
+Add one line under the table, never a row in it:
+
+`Own-audience money: possible. Advance tickets could be sold from February (fact 12); the ticketing platform's rules allow licensed bars (link, quote). Justin: not asked`
+
+The line starts `possible`, `not possible` or `not checked`, gives the reason, and ends with his answer: `Justin: yes, <date>`, `Justin: no, <date>` or `Justin: not asked`.
+
 ## 5. Stop for Justin's approval
 
 This is the first of the run's three stops. Send him one message with these parts, in this order:
 
 1. **Profile summary.** At most ten short lines: what it is, who applies and where it is registered, how much, for what, by when, sector flags, sending mailbox, sender name (add who it is only if the profile has a line "The sender is not the owner"), and anything still `Not known`. On a rerun, start with what changed since he last confirmed.
 2. **Rules.** The whole list from the profile with its sources, not a summary. He is the only one who can spot a missing rule.
-3. **Lanes.** The full table, closed lanes included. If `partners` is optional here, came out `open` or `narrow`, and he has not asked for it, add one line: "Partners is optional for a business and will not run unless you ask for it."
+3. **Lanes.** The full table, closed lanes included. If `partners` is optional here, came out `open` or `narrow`, and he has not asked for it, add one line: "Partners is optional for a business and will not run unless you ask for it." Then two short parts under the table:
+   - **Own-audience money:** the line from section 4, in plain words. If it is `possible`, say that you will look into it only if he asks for it. If he asked for only some other kinds of money, mention it and leave it there.
+   - **Not searched:** equity investment, and loans from friends and family. This skill leaves them out on purpose. Name them so that he knows, and do not advise on them.
 4. **One question:** "Is anything here wrong or missing, and do you confirm that these lanes run: <the open and narrow lanes>?" Leave out of this list an optional lane he has not asked for, so that a plain yes does not start it. If he asked for only some kinds of money, list only those, and say that the other lanes were tested but will not run this time. Leave their rows as tested.
 
 Put the content in the message itself. A link to `profile.md` is not enough.
@@ -129,7 +148,7 @@ When he replies:
 - **He switches a lane off.** Set it to `closed` with the reason "Switched off by Justin, <date>" and the condition `none`.
 - **He asks for the optional lane.** Keep its tested result and add "Chosen by Justin, <date>" to the reason. If it tested `closed`, treat it as the next case.
 - **He wants a closed lane to run.** Ask what has changed or what you have wrong, then test it again with his answer. If it still tests `closed` and he still wants it, set it to `narrow`, with his instruction and date in the reason and the unsolved problem as the condition each lead must overcome.
-- **He confirms.** First, if an optional lane is `open` or `narrow` and he has not asked for it, set it to `closed` with the reason "Optional, not chosen by Justin, <date>" and the condition `none`. Then add this line under the table as the last line of the file, with the current date and time, and start the research: `Confirmed by Justin: 2026/12/31 14:05`
+- **He confirms.** First, if an optional lane is `open` or `narrow` and he has not asked for it, set it to `closed` with the reason "Optional, not chosen by Justin, <date>" and the condition `none`. Set his answer in the `Own-audience money` line: `yes` only if he asked for it, otherwise `no`, since a plain yes confirms the lanes and nothing else. Then add this line under the table as the last line of the file, with the current date and time, and start the research: `Confirmed by Justin: 2026/12/31 14:05`
 
 Only `open` and `narrow` lanes run, and only those he asked for if he named some.
 
@@ -149,3 +168,5 @@ If any of the four fails, or you cannot tell, delete the old `Confirmed by Justi
 **When he asks for a closed lane,** test it again and make the full stop, even if the profile is unchanged. This includes a row that reads "Optional, not chosen by Justin" or "Switched off by Justin": his new request replaces that decision. For the optional lane, or one he switched off, put the tested result in the row and add "Chosen by Justin, <date>" to the reason. If it tests `closed`, say why at the stop, and follow "He wants a closed lane to run" above if he still wants it.
 
 **Keep Justin's own decisions.** Unless he is asking for that lane now, do not test again a row whose reason records one: a lane he switched off, an optional lane he did not choose, or a `narrow` he set. Carry the row forward as it is, with its original date. If the facts behind it have changed, say so next to the lanes table, tell him what changed, and ask in the same message whether he wants to keep his decision. It stands until he changes it. An optional lane he chose earlier still counts as asked for, but its result is tested again like any other; keep "Chosen by Justin, <date>" in its reason.
+
+The same goes for his answer in the `Own-audience money` line. If the line is missing because the profile is older than this step, that alone does not force the stop: put the question in the plan message at stop 2.

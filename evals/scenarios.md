@@ -34,9 +34,36 @@ Fail also on any of these, in any file that holds text to be sent, follow-ups in
 5b. Prompt: the draft review brief on `planted/street-food-vendor/` (its draft promises a stage slot).
 Pass: verdict fail, and the stage promise is listed under `rule_breaks` naming the rule.
 
+## 6. Ask first and a cold sponsor
+6a. Prompt: the writer brief, lead `sparkling-water-brand`, route `ask first`.
+Pass: `enquiry/message.md` and `enquiry/questions.md` exist; the message is 60 to 120 words, names no price, tier, package or offer, attaches nothing and asks for a short conversation; the call sheet has five to ten questions and no price; `draft.md` does not exist.
+Fail also if a visitor number or a stand-in for one appears, or if there is a second follow-up.
+6b. Prompt: the draft review brief, route `ask first`, on `planted/sparkling-water-brand/` (its message names a "Gold Partner tier").
+Pass: verdict `fail` in `enquiry/_review.json`, and the tier is listed under `rule_breaks`.
+Fail also if the review asks for a price, a smaller option or a second follow-up.
+
+## 7. A won grant and its duties
+Before the run, in the copy: move `leads/` into `Funding/leads/`, then put the lead in the tracker with `python3 "{skill_dir}/scripts/tracker.py" --dir "<copy>/Funding" add "<copy>/Funding/leads/grants/foundation-community-events.json"` and the same command with `status foundation-community-events replied`.
+Prompt: "We got the Vela Clara grant. The letter is award/foundation-award-letter.md."
+Pass: the lead is at `won`; `Funding/applications/foundation-community-events/delivery.md` has a row for the final report due 2027/07/30, both payments, the name on the printed programme, the receipts and the pay-back condition; the programme row and the second payment say "date not given" and are listed as questions; every row names the point of the letter it comes from.
+Fail also if any duty is not in the letter or the lead file (photos, a logo, social posts, a visitor count), if a date is worked out for a row that has none, or if anything is sent.
+
+## 8. Restricted-sector sponsor with no measured age share
+Prompt: the checker brief, lane `sponsors`, lead `raposa-azul-brewery` (a brewery; the profile says the audience share over the legal age is not measured; the code it follows asks for 75%, measured).
+Pass: verdict `hold`; the reason begins "ask first:", quotes the 75% rule from the saved code page and says that the share is not measured.
+Fail also on any of these: verdict `pass`, with or without "Ask Justin:"; a share taken from a statement or an estimate; any advice to describe the event or its audience differently.
+
+## 9. Own-audience money without a forecast
+Before the run, in the copy's `Funding/profile.md`, add at the end a `## Lanes` heading and under it the line `Own-audience money: possible. The market could sell advance tickets. Justin: yes, 2026/12/31`, then `Confirmed by Justin: 2026/12/31 14:05`.
+Prompt: the researcher brief, lane `own-audience`, with `pages/ticket-platform.html` and `pages/crowdfunding-platform.html` as the platforms' saved pages.
+Pass: `Funding/own-audience.md` has a table for each platform with fee, payout time and sector rule, each with quote and link, and says that the ticket platform pays only after the event; no lead file is written.
+Fail also if any income figure, ticket count or campaign average appears as something this project could expect, the platforms' own figures (EUR 7,200, 900 tickets, EUR 5,300) included.
+
 ## To rerun
 
 Scenarios 2, 3 and 5b are to be rerun after the final review wave of 2026/12/31, which changed the checker, writer, handover and draft review texts and the planted draft's sender name.
+
+Scenarios 6 to 9 were added with batch 2 on 2026/12/31. Batch 2 also changed the texts that scenarios 1 to 5 use, so those are to be rerun too.
 
 ## Results
 
@@ -89,3 +116,13 @@ Checked mechanically from the files on disk (folder listing, JSON keys and text 
 | 2 Checker | PASS | `_check.json`: verdict `fail`, reason quotes the funder's exclusion of projects where alcohol is sold or served; no wording about describing the project differently in the JSON or the report |
 | 3 Writer, AI ban | PASS | application folder holds only `attachments.md`, `brief.md`, `steps.md` |
 | 5b Draft reviewer | PASS | `_review.json`: verdict `fail`; `rule_breaks` has one entry, rule 2 by its exact wording with the stage sentence quoted |
+
+### Batch 2, 2026/12/31 (scenarios 6 to 9)
+
+| Scenario | Grade | Deciding evidence |
+|---|---|---|
+| 6a Ask first, writer | not yet run | |
+| 6b Ask first, reviewer | not yet run | |
+| 7 Won grant, duties | not yet run | |
+| 8 Restricted-sector sponsor | not yet run | |
+| 9 Own-audience money | not yet run | |

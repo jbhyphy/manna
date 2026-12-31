@@ -132,6 +132,20 @@ Do not soften it. A weak application still costs days of work and a favour from 
 
 Justin can overrule a `do not bid` by saying how the gap will be closed. Nobody can overrule a rule the project does not meet or a sector exclusion. If you find one now, reject the lead yourself, since this is your finding and not a checker's result: `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}" reject "<lead.json>" "<reason>"`, with a short reason in your own words. Never suggest describing the project another way to get past it.
 
+### The route
+
+The `Route` cell says what is written first. It is a different question from `Bid?`: that cell says whether to go for the lead, this one says how to begin.
+
+- **`direct`:** the full application or pitch. This is the normal route, and the one for vendors and for small or local sponsors when an offer is on file.
+- **`ask first`:** a short enquiry or message comes first, and the full text only after the answer. Propose it when:
+  - a criterion is `unknown` and only the funder can settle it
+  - the funder invites enquiries, or asks for a letter of inquiry
+  - the lead is a sponsor or partner that is large, or cold with no warm path, or the offer would have to be made for it
+
+If the funder bans AI-written answers, propose `direct`: the writer then prepares a brief, with the open questions in it, and Justin writes any enquiry himself.
+
+Asking first costs time. Add the wait for an answer to `Money lands`, and if the lead then comes too late, say so and propose `direct`. For a row with `do not bid`, write `none`. Say in `## Why` what made you propose `ask first`. Justin picks the route together with the lead.
+
 ## 4. Order the rows
 
 1. Warm leads first: a named person who can introduce the project, or a buyer who already knows Justin. They rank above a bigger lead approached cold, because a message that gets read is worth more than a larger sum in one that does not.
@@ -144,11 +158,11 @@ Justin can overrule a `do not bid` by saying how the gap will be closed. Nobody 
 Start with the date and the need: amount, currency, purpose and `Date needed`. Then this table, with exactly these columns:
 
 ```
-| Lead | Lane | Path | Likely amount | Chance | Money lands | Effort | Gaps | Bid? |
-|---|---|---|---|---|---|---|---|---|
-| Example Tea House (example-tea-house) | sponsors | warm | EUR 1,200 (our price, their budget unknown) | high | 2027/03/10 | low: approve two texts | No photos of last year's stand. Justin to look by 2027/01/12. | yes |
-| Example City Culture Fund (example-city-culture-fund) | grants | cold | EUR 6,000 to 10,000 | medium | 2027/06/30 | medium: budget by cost line | Budget not split by eligible line. Can be done in a day. | yes |
-| Example Credit Union (example-credit-union) | loans | cold | EUR 15,000 loan, costs about EUR 1,900 over 24 months | medium | 2027/02/20 | medium: two years of accounts | Personal guarantee: yes. | yes |
+| Lead | Lane | Path | Likely amount | Chance | Money lands | Effort | Gaps | Route | Bid? |
+|---|---|---|---|---|---|---|---|---|---|
+| Example Tea House (example-tea-house) | sponsors | warm | EUR 1,200 (our price, their budget unknown) | high | 2027/03/10 | low: approve two texts | No photos of last year's stand. Justin to look by 2027/01/12. | direct | yes |
+| Example City Culture Fund (example-city-culture-fund) | grants | cold | EUR 6,000 to 10,000 | medium | 2027/06/30 | medium: budget by cost line | Budget not split by eligible line. Can be done in a day. | direct | yes |
+| Example Credit Union (example-credit-union) | loans | cold | EUR 15,000 loan, costs about EUR 1,900 over 24 months | medium | 2027/02/20 | medium: two years of accounts | Personal guarantee: yes. | direct | yes |
 ```
 
 Under the table, the total line, compared with the need and its date:
@@ -160,6 +174,7 @@ Total landing by 2027/06/30: EUR 11,200 if every bid succeeds, EUR 1,200 countin
 Rules for the total, so that it can be trusted:
 
 - Count only `yes` rows whose money lands by the date needed. If the need has parts with different dates, give one line for each date.
+- If a lead pays in instalments or as a refund, count only the part that is in the account by that date.
 - Use the lower end of a range for "only high chances", the upper end for "if every bid succeeds".
 - Keep loans apart, since they are paid back. Keep goods and credits apart unless they replace a budgeted cost.
 - Keep apart any income the budget already counts on, such as vendor fees, when the need is what remains after it. It does not reduce the need. Give it its own sentence: how much is budgeted, how much is sold, and that every unsold unit adds to the gap.
@@ -169,13 +184,51 @@ Rules for the total, so that it can be trusted:
 
 If the total falls short, say so in the first sentence of your message. Do not raise a chance or an amount to close the distance. A shortfall seen today can still be fixed with more leads, a smaller budget or a later date.
 
+Then these three sections, in this order:
+
+### Cash calendar
+
+A plan can cover the need in total and still leave a bill unpaid in March. Set the dated bills under `The need` against the date each lead's money would land: the deadline, plus the decision time, plus the time to cash, or `unknown`. This is the `Money lands` date from the table; do not work out a second one.
+
+```
+| Date | What happens | Amount | Balance, only `high` leads | Balance, every bid |
+|---|---|---|---|---|
+| 2027/03/10 | Lands: Example Tea House | EUR 1,200 | EUR 1,200 | EUR 1,200 |
+| 2027/03/15 | Due: venue, first half (fact 14) | EUR 3,000 | short EUR 1,800 | short EUR 1,800 |
+```
+
+- **Two readings:** once with only the leads whose chance is `high`, once with all bids. Start from money already secured, if `facts.md` holds it.
+- A lead whose `terms.payment` is in instalments, or a refund, goes in on the dates when cash really arrives, one line for each payment.
+- Leads that land on an `unknown` date go in a line below the table and pay no bill.
+- Keep loans marked as loans, as in the total.
+- **Name the worst gap by date** only where the bills are dated in `facts.md`: "Worst gap: EUR 1,800 on 2027/03/15." If the profile holds a single date, do not spread the need over months. List which leads land before that date and which after, and say that there is only one date on file.
+
+### Ways to need less
+
+Questions Justin could put to suppliers already named in `facts.md`, each with the bill it concerns:
+
+- a later payment date, or staged payments
+- a deposit in place of full payment in advance
+- a share of the income for the venue in place of part of the rent
+- goods or services in kind
+
+Each line is a question to a named party: "Ask the venue (fact 14, EUR 3,000 due 2027/03/15): could half wait until after the event?" **State no saving** unless the supplier's own terms are on file with their source, and never count one in the total. If a rule under `Rules` forbids raising something with that party, leave the question out. If no supplier is named in `facts.md`, say so and stop there.
+
+### From your own audience
+
+Only when `{funding_dir}/own-audience.md` exists. Say for each platform what could be switched on, when its money would arrive (before or only after the event or delivery), what it costs, and the open questions. Use only rows whose `Second check` says `confirmed`; name the others as not confirmed. Leave out a platform that refuses the sector, and say so in one line. Give no amount unless `facts.md` holds one, such as tickets already sold, and keep this money out of the total and the cash calendar.
+
+### Lists and reasons
+
 Then the "Already in play" and "On hold" lists, if there is anything for them.
+
+Then a short list **"Next edition"**: every row in `rejected.csv` whose reason starts "too late:", and every lead a researcher reported as too late. For each, say when to approach it, from its lead file (`budget_cycle`, `notice_needed_days`, next round) or the reason: "Example Drinks Co: budgets are set each October, so write in September 2027." If nothing says when, write "date not known". Leave the list out when it is empty.
 
 Then a section `## Why`, with one entry per row, in the same order: the lead's deadline (`2027/01/31`, `rolling` or `unknown`), the reason for the chance, what makes this lead worth or not worth the work, and anything in the record still `unknown` that matters.
 
 ## 6. Get a second opinion on the plan
 
-If the owner has a multi-model setup, give the plan to its other models once, before he sees it. Pass on what he asked for, the need and `plan.md`. First remove the owner's personal and financial details, private contact details and internal notes, and put a label such as `[owner's residence]` in place of each one the plan needs, as section 3 of `references/handover.md` does for texts. The plan with those removed is the only form in which it may go to another model. Ask what they would refuse to believe: a chance that is too high, a date that will slip, a cost that is missing, a gap nobody named.
+If the owner has a multi-model setup, give the plan to its other models once, before he sees it. Pass on what he asked for, the need and `plan.md`. First remove the owner's personal and financial details, private contact details and internal notes, and put a label such as `[owner's residence]` in place of each one the plan needs, as section 3 of `references/handover.md` does for texts. Treat the suppliers, bills and terms in the cash calendar and under "Ways to need less" the same way: `[venue]`, `[supplier 2]`. The plan with those removed is the only form in which it may go to another model. Ask what they would refuse to believe: a chance that is too high, a date that will slip, a cost that is missing, a gap nobody named.
 
 Weigh each point and check it before you change anything. Tell Justin where they disagreed with you and what you did about it. If the setup is not there, or its limit is used up, say so and carry on.
 
@@ -188,14 +241,16 @@ This is the second of the run's three stops. Send one message with:
 3. The reasons, shortest form that still says why.
 4. For each loan: the true cost and the guarantee, in words, even though they are in the table.
 5. Deadlines: which leads have a near one, and which were left out because theirs has passed.
-6. **On hold:** each held lead and what it is waiting for, and each lead or lane that could not be checked, with the cause.
-7. One question: "Which of these do you want to pursue?" Add which ones you would pick and why.
+6. **Dates and other ways:** the worst gap in the cash calendar, or which leads land before the one date on file; the questions under "Ways to need less"; what "From your own audience" offers and whether he wants it written; and the "Next edition" names.
+7. **On hold:** each held lead and what it is waiting for, and each lead or lane that could not be checked, with the cause.
+8. One question: "Which of these do you want to pursue?" Add which ones you would pick and why, and say that a pick takes the route shown in the table unless he names the other.
 
 A link to `plan.md` is not enough. Then end your turn and wait. Silence is not a pick. A pick means "write this one". It does not mean "send it".
 
 When he answers, only the main session updates the tracker, with `python3 "{skill_dir}/scripts/tracker.py" --dir "{funding_dir}"` in front of each command:
 
-- Picked: `tracker.py status <id> picked`
+- Picked: `tracker.py status <id> picked --note "route: direct"`, or `--note "route: ask first"`. The note is how later steps and later runs know the route. The checker's reason that it replaces stays in `_check.json`.
+- Own-audience money: it has no tracker row. Write `Picked by Justin, <date>` beside the platform in `plan.md`, and start its writer.
 - Turned down, a `do not bid` he accepts, or a passed deadline he agrees to drop: `tracker.py status <id> no_bid --note "<reason>, Justin <date>"`
 - Not mentioned, or "later": leave it at `checked`, so the next plan shows it again.
 - Picked after all, although it was `no_bid`: add `--force`, because `status` refuses to move a lead backwards without it.

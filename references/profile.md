@@ -85,15 +85,28 @@ Four labelled lines: `Amount`, `Currency`, `Purpose`, `Date needed`.
 - **Purpose:** what it will be spent on, split by cost line where a budget exists. Funders pay for some costs and not others, so "running costs" is too vague to test.
 - **Date needed:** the day the money must be in the account, which is usually well before the event or launch. If parts are needed at different times, list each part with its date.
 
+Under the four lines, list the **dated bills**: what must be paid, to whom, how much and by when. Take them from quotes, contracts and invoices, and ask Justin once for what they do not show. Each is a row in `facts.md`, with the supplier's payment terms if they are on file. If he has only one date for everything, record that date and write `Bills by date: Not known, one date only`. The cash calendar in the plan is built from this list, so never spread a total over dates yourself.
+
 ### Sector flags
 
 Anything that could make a funder refuse the project, or need a licence: alcohol, cannabis, gambling, tobacco, weapons, adult content, politics, religion, crypto, health claims. Include flags that come through sponsors, vendors or the venue. A mobile game that sells paid loot boxes is flagged for gambling-like mechanics. Say how the project is connected to the sector and how large that part is. If nothing applies, write `None found` and what you checked.
 
 State flags plainly. They exist so that lanes and leads are dropped early, never so that the project can be described around them.
 
+**Audience age, for restricted sectors.** Do this when the project, or a brand it wants as a sponsor or vendor, is in alcohol, cannabis or CBD, gambling, tobacco or vaping, or adult content. Record the share of the audience over the legal age and how it was measured: ticket data, a survey or platform analytics. Both go in `facts.md` as rows with their source. "Our crowd is all adults" is a statement, not a measure, and so is an age limit at the door that nobody has counted. If there is no measure, write `Audience over the legal age: not measured`.
+
 ### Assets to reuse
 
 Existing material a writer can use: decks, one-pagers, budget, sponsor tiers and prices, list of spots for sale, target list, tracker, past-work portfolio, photos, press, past applications. For each give the full path or link, what it is good for, its date, and anything out of date in it. For a target list or tracker, also say how many names it holds and how many have not been contacted yet. If an asset funders or sponsors usually expect does not exist, list it as missing.
+
+**Asset inventory.** If the project sells sponsorship or spots, list each thing it can offer:
+
+- what it is: a placement, an activation such as sampling or a stand, a mention, passes, or exclusivity for a category
+- how many exist, and what is already sold, category exclusivity included
+- its price, if Justin has set one
+- what it costs the project to deliver, if known
+
+Each is a row in `facts.md` with its source. **What is not in the inventory cannot be offered.** A price is Justin's to set: where there is none, write `price not set`. Never work one out from logo impressions or from what others charge.
 
 ### Rules
 
@@ -249,12 +262,14 @@ Then, in this order:
 
    `mkdir -p "{funding_dir}/past/<YYYY-MM-DD>"`
 
-   `mv "{funding_dir}/tracker.csv" "{funding_dir}/rejected.csv" "{funding_dir}/leads" "{funding_dir}/applications" "{funding_dir}/plan.md" "{funding_dir}/past/<YYYY-MM-DD>/"`
+   `mv "{funding_dir}/tracker.csv" "{funding_dir}/rejected.csv" "{funding_dir}/leads" "{funding_dir}/applications" "{funding_dir}/plan.md" "{funding_dir}/own-audience.md" "{funding_dir}/past/<YYYY-MM-DD>/"`
 
    The lead files move too, because a researcher or checker who finds an old copy in the lane folder takes the new lead for a duplicate. `profile.md`, `facts.md`, `known.csv` and `warm.csv` stay.
+
+   Duties to old funders and sponsors do not end here. Section 7 of `references/handover.md` keeps reading the `delivery.md` files under `past/`.
 3. Move names approached only for the old need from `known.csv` to `warm.csv`, with the outcome in `source`.
-4. Add each organisation in the old tracker to `warm.csv`, unless it belongs in `known.csv` for the new need. If it already has a row there, update that row instead of adding a second. Write the outcome in `source`: `won`, `lost`, `no reply`, `declined`, or `never contacted` for one that did not get as far as `sent`. For example: `past/2026-12-31/tracker.csv, sponsors, won 2026/05/02`. Take the outcome from the status and its note. Fill in `intro_via` by the rule in step 7. A name in the old `rejected.csv` is carried over only if someone can introduce it, as its lead file or its row in `warm.csv` shows: give it a row with the introducer in `intro_via` and `rejected: <reason>` as the outcome. The others are not copied: they can simply be found and judged again.
-5. Rewrite `The need`, and correct whatever else the change touches, such as stage, assets and rules. Delete the `Confirmed by Justin` line. A new need always goes through the first stop.
+4. Add each organisation in the old tracker to `warm.csv`, unless it belongs in `known.csv` for the new need. If it already has a row there, update that row instead of adding a second. Write the outcome in `source`: `won`, `lost`, `no reply`, `declined`, or `never contacted` for one that did not get as far as `sent`. For example: `past/2026-12-31/tracker.csv, sponsors, won 2026/05/02`. Take the outcome from the status and its note. Fill in `intro_via` by the rule in step 7. A name in the old `rejected.csv` is carried over only if someone can introduce it, as its lead file or its row in `warm.csv` shows: give it a row with the introducer in `intro_via` and `rejected: <reason>` as the outcome. The others are not copied: they can simply be found and judged again. There is one more exception: a row whose reason starts "too late:" was sound and only missed the date. Give each of those a row too, as well as any other name on the "Next edition" list in the old `plan.md`, with the reason and when to approach them as the outcome, for example `past/2026-12-31/rejected.csv, grants, too late: next round opens 2027/09/01`. Leave out any that belongs in `known.csv` for the new need.
+5. Rewrite `The need`, and correct whatever else the change touches, such as stage, assets and rules. Delete the `Own-audience money` line under the lanes table, since that answer was about the old need. Delete the `Confirmed by Justin` line. A new need always goes through the first stop.
 
 Then finish the rerun steps above, including the tests in step 7.
 

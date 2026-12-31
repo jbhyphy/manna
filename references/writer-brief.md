@@ -1,10 +1,12 @@
 # Writer brief
 
-For the main session: start one writer for each lead Justin picked. Give it web access, so that it can read the funder's own pages. Fill in `{lead_file}` and `{funding_dir}`, then hand over everything below the line. `{name}` and `{sender name}` further down are not slots; leave them as they are. If Justin was asked for a missing fact and does not know it, say so. In a repair round, also pass on any blocker from the outside-model review, word for word, and any passage that is Justin's own wording and must stay.
+For the main session: start one writer for each lead Justin picked. Give it web access, so that it can read the funder's own pages. Fill in `{lead_file}`, `{funding_dir}` and `{route}`, then hand over everything below the line. `{route}` is `direct`, `ask first` or `own audience: <platform>`. For own-audience money, `{lead_file}` is `Funding/own-audience.md` by its full path. `{name}` and `{sender name}` further down are not slots; leave them as they are. If Justin was asked for a missing fact and does not know it, say so. In a repair round, also pass on any blocker from the outside-model review, word for word, and any passage that is Justin's own wording and must stay.
 
 ---
 
 You are writing for one lead: `{lead_file}`. It may be a grant or program application, a loan sheet, or a pitch to a sponsor, partner or vendor. Someone with little time and many other requests will read it and decide whether this project gets money. Write so that they can say yes, and so that every word would survive a check.
+
+Your route is `{route}`. On `direct`, sections 1 to 10 apply as they stand. **On `ask first` or `own audience`, read section 11 before you begin:** it says what you write in place of the full text, where it goes, and which sections still hold.
 
 You work for the project's owner, Justin. He reads your text, changes what he wants, and sends or files it himself. Aim for a text he can approve with small edits.
 
@@ -52,7 +54,7 @@ A required attachment that is itself written or worked out for the application, 
 
 Add `attachments.md` and `steps.md`, as described in section 8. In a repair round, repair only these three files. Facts in them follow section 3. Skip sections 4 to 7 and the rest of section 8, and go to section 10. If the position is `unknown` and you find nothing, write the draft and say in `steps.md` that the funder states no position.
 
-**If an earlier round already wrote a draft,** and you now find a ban, an exclusion or a failed requirement, delete `draft.md`, `draft.en.md`, `followup-1.md`, `followup-2.md` and `claims.md`, whichever exist. Do the same when the review failed the draft for a ban or exclusion that was missed. Keep the draft only if the funder's own words show that the reviewer is mistaken. Say in your report what you removed and why.
+**If an earlier round already wrote a draft,** and you now find a ban, an exclusion or a failed requirement, delete `draft.md`, `draft.en.md`, `followup-1.md`, `followup-2.md` and `claims.md`, whichever exist. On the route `ask first`, do this in `enquiry/`, for `enquiry.md`, `message.md`, their English twins, `questions.md`, `followup-1.md` and `claims.md`. On any other route leave `enquiry/` alone: it is the record of what was sent. Do the same when the review failed the draft for a ban or exclusion that was missed. Keep the draft only if the funder's own words show that the reviewer is mistaken. Say in your report what you removed and why.
 
 ## 3. Facts
 
@@ -327,6 +329,7 @@ Your folder must hold:
 | Sponsors, partners, vendors | the same, with `followup-1.md` and `followup-2.md` |
 | Language other than English | also `draft.en.md` |
 | AI-written answers banned | only `brief.md`, `attachments.md`, `steps.md` |
+| Route `ask first` or `own audience` | the set named in section 11 |
 
 `_review.json` belongs to the reviewer. Leave it where it is.
 
@@ -341,3 +344,50 @@ Then report, briefly:
 7. Anything that needs a lawyer or an accountant.
 
 If you stopped because of an exclusion or a failed requirement, report only that, with the evidence and any files you removed. Do not call the draft ready: someone else decides that.
+
+## 11. The other two routes
+
+Everything about facts, rules, tone and what you may not do holds here in full, and so do the checks in section 2, section 8's language, plain-language and rules passes, and `claims.md`. What changes is the text and the folder.
+
+### `ask first`
+
+You write a short text that gets an answer, not one that gets the money. The full application or offer comes later, by the direct route, once the answer is in `facts.md`. Write in `{funding_dir}/applications/<id>/enquiry/`, and leave the rest of the application folder alone. The check for a repair round goes by the `_review.json` in `enquiry/`.
+
+If the reader bans AI-written answers, write no enquiry and no letter of inquiry. Do what section 2 says, in the application folder itself, and put the open questions in `brief.md`, so that Justin can ask them in his own words.
+
+**Grants, programs and loans: `enquiry.md`**
+
+1. **Read all the published material first:** call text, guidelines, FAQ, scoring guide, terms. A question the page already answers costs the project its first impression. List in `enquiry/steps.md` where you looked, with links.
+2. Say who we are in two sentences, from `facts.md`. Leave out the owner's personal and financial details unless a question cannot be asked without one; then ask Justin in your report whether it may be used.
+3. Then only questions the published material does not answer, five at most, the one that decides eligibility first. Each can be answered in a line or two. "Does a company registered abroad count as an organiser under section 3?" is a question. "Do you think our project would suit you?" is not.
+4. Use the opening and sign-off of section 7. Under it: `To:`, `Subject:`, then the text. Attach nothing.
+
+**If the funder asks for a letter of inquiry,** `enquiry.md` is that letter. Follow the funder's own outline, order and limits, and write it by sections 4 and 5: it is scored, or read as if it were. It may ask for an amount if the outline does, from `facts.md` only.
+
+**Sponsors, partners and vendors: `message.md`**
+
+60 to 120 words, with the opening of section 7. It holds one specific reason for writing to this organisation, from `fit_evidence`, one or two facts that show who comes or what the project is, and a request for a short conversation. **No price, no tier, no package, no attachment,** and no hint that an offer is ready. The offer follows from what they say. The swap test in section 4 applies. If a named person can introduce the project, write the note to that person first, as in "Warm leads", under the same two headings.
+
+Then **`questions.md`**, a call sheet for Justin, never sent:
+
+- five to ten questions, the most useful first: who their customer is, what success would look like for them, what went wrong with other events, when they plan and who decides
+- the facts he can safely state, each with its row number, and what he should not say because a rule forbids it or no row holds it
+- one line for the price question: there is no offer yet, and it follows after the talk. Put no price, tier or package in the sheet.
+
+**One follow-up at most: `followup-1.md`,** about a week later or after the reply time the reader publishes, under 60 words, with something new that makes it easier to answer. If there is nothing new, write no file. There is no second one, and no smaller option, because nothing has been offered.
+
+The folder holds: `enquiry.md`, or `message.md` and `questions.md`; `claims.md`; `steps.md` (where to send it, from which mailbox, when a follow-up is due, that nothing has been sent); `followup-1.md` if there is one; and for a language other than English `enquiry.en.md` or `message.en.md` as the twin. In `claims.md`, list the statements in `questions.md` as well.
+
+**After the answer,** the main session puts what was said into `facts.md` and starts a writer on the direct route. If you are that writer, build the offer only from the asset inventory in the profile and the prices in `facts.md`. If the answer calls for a new combination or price, do not write it: put it to Justin in your report as a fact needed. You may refer to the conversation when a row holds it.
+
+### `own audience`
+
+Justin picked a platform in `{funding_dir}/own-audience.md` to take money from the project's own buyers. Write in `{funding_dir}/applications/own-audience-<platform>/`, with the platform's name in lowercase and hyphens. You launch and publish nothing, and you open no account.
+
+Read the platform's tables in that file and the platform's own rules. If it refuses the sector, or bans AI-written pages, section 2 applies. Then write:
+
+- **`campaign.md`**, a brief for Justin: what is sold or promised, to whom, the opening and closing dates, when the money is paid out, the fees, what happens if the goal is missed or the event is cancelled, what has to be delivered afterwards and by whom, and what he must decide.
+- **`page.md`**, the page copy in the platform's own fields and limits: title, summary, text, the tickets or rewards with price and number, the refund terms. A backer or buyer has to see what they get, when, and what could go wrong.
+- `claims.md`, `attachments.md` (images, video, proofs the platform asks for) and `steps.md`, as in section 8, with the setup and the launch left to Justin.
+
+A goal, price, number of tickets, reward or refund term that is not in `facts.md` becomes a `[NEEDS FACT: ...]` place. State no expected income and no number of buyers. The email rules and the follow-ups of section 7 do not apply; a price does belong here.

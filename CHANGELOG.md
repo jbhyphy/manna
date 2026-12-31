@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026/12/31, Batch 2
+
+- After the answer: a terms checklist before a deal counts as agreed, a list of duties with dates once it is won, a fulfilment report and renewal steps after the event, the reason and a feedback request when it is lost, and a way back in for the next round of the same program.
+- Ask first: a second writing route that sends a short enquiry to a funder, or a short message with a call sheet to a large or cold sponsor, before any full application or offer. It names no price, and is reviewed on its own lines.
+- Money from the project's own audience: tickets, deposits, pre-orders and reward crowdfunding are looked at beside the lanes, with fees and payout dates and no income forecast. Stop 1 also names the kinds of money the skill does not search.
+- Needing less: the plan lists questions for suppliers, and a cash calendar that sets dated bills against the dates money would land.
+- Lead time and what the funder takes: four optional fields in the lead record (`notice_needed_days`, `budget_cycle`, `unsolicited`, `terms`), checked by `scripts/leadcheck.py` and tested by the checker. Leads that are only too late go on a "Next edition" list.
+- Restricted sectors: alcohol, cannabis, gambling, tobacco and adult brands need the local rule and a measured share of the audience over the legal age, otherwise the lead is held.
+- Added behaviour scenarios 6 to 9 with their fixture files. They have not been run yet.
+
 ## 2026/12/31
 
 - Added the lead record shape (`references/lead-record.md`) and its validator (`scripts/leadcheck.py`).

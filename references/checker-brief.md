@@ -64,6 +64,8 @@ A `source_url` that is a file path, not a web link, comes back `unknown`. That i
 
 **First, whose page is it?** Every source marked `primary: true`, and the `source_url` of every criterion, must be on the funder's own site or in its own document. For a sponsor, partner or vendor, that means the organisation's own site or announcement. An official portal where the funder itself publishes its calls counts, and so does a government scheme's own page for that scheme's rules. A list site, a news article or a copy hosted by someone else does not, even when the quote really is on it. Judge by who runs the site, not by what the record says. A criterion with no link is allowed only when its `status` is `unknown`.
 
+**One criterion may rest on someone else's page:** the local rule for a restricted-sector lead (section 6). Its source is the regulator, the law, an industry code or the venue's own rules. That page is not the funder's, so it stays `primary: false`, and the rest of the record still needs the funder's own page.
+
 If one is not the funder's own, look for the funder's own page:
 
 - **You find it and it supports the claim:** correct `sources` and `criteria` to use it. The lead can still pass.
@@ -96,8 +98,11 @@ Work through these for each lead. One solid hit is enough to fail it, but note a
 - **Sector excluded.** Compare every entry in `Sector flags` with the funder's exclusions, including general terms and the parent organisation's policy. Look for near words: a ban on "adult products" may cover more than it seems to.
 - **Closed.** Is the round open today, or is a date for the next one published? Look for notices that the budget is used up. A round that has closed, with no sign of another, fails. A round that is not open yet, or that the funder says will reopen, is a hold while its terms are unpublished, unless it would come too late anyway.
 - **Spending not eligible.** Would it pay for a line in `The need`, or for income the budget already counts on, such as vendor fees? Goods and credits must replace a cost the project really has.
-- **Too late.** Rebuild the time to cash from the published dates. If it lands after `Date needed`, and after the date of every part of the need, it fails. Check whether the money is a refund paid after the project has spent its own.
-- **Lane condition.** In a `narrow` lane, a lead that does not meet the `Condition` fails, however good it is.
+- **Too late.** Rebuild the time to cash from the published dates. If it lands after `Date needed`, and after the date of every part of the need, it fails. Check whether the money is a refund paid after the project has spent its own. Count the notice it needs (`notice_needed_days`) and its decision months (`budget_cycle`) as well: a sponsor that wants 90 days' notice for an event 60 days away cannot decide in time. When the lead is sound in every other way, begin `reason` with "too late:" followed by the date arithmetic, such as "too late: closes 2027/03/01, decision in 8 weeks, paid 30 days later, so 2027/05/26; needed by 2027/04/16", and add when its next round or budget opens if that is published. Later steps look for those two words, so use them for no other kind of fail.
+- **Takes no uninvited approaches.** Test `unsolicited` against the funder's own words. If it is `no` and the path is `cold`, the lead fails. If it is `no` and the path is `warm` or `ecosystem`, hold it and begin `reason` with "ask first: needs an introduction". Correct the field if the record has it wrong.
+- **Wrong form of support.** The funder gives only product or services, they replace no line in `The need`, and so the need is cash: that fails, with the quote.
+- **Terms the project cannot meet.** Read `terms` against the funder's own text: payment, reports, security, clawback. If the facts show that the project cannot meet one, such as payment only after the spend with no way to bridge it, the lead fails, with the quote. If nothing on file says whether it can, that is a missing project fact (section 7). Put terms the record left out in `corrected_fields`.
+- **Lane condition.** In a `narrow` lane, a lead that does not meet the `Condition` fails, however good it is. The condition "audience age share measured" is the exception: the share can still be measured, so a restricted-sector lead that lacks it is held, as described below.
 - **Project rules.** Does taking this money, or approaching this source, break a line under `Rules`? If so, it fails.
 - **Already known.** Is it in `known.csv` or `rejected.csv`, or twice in this lane, under a parent company, a brand name or a different spelling? The name check misses variants such as "Co., Ltd.". Do not use the tracker for this, since the main session may already have added these same leads. A known name fails, with one exception: a different program or fund of a funder already known is a new lead, unless the known row says not to approach that funder at all. Do not fail such a lead as a duplicate. If the row does not say which program it was about, that is a missing project fact: ask Justin, as section 7 describes. Of two copies of the same lead in this lane, fail the weaker and begin its `reason` with "Duplicate of" and the other's `id`, so that the main session does not mistake it for a refusal of the lead itself.
 - **Not real, or not who it says.** Look for a legal identity and proof of past payments. A funder that asks for money up front, or can be found only on list sites, fails.
@@ -120,6 +125,7 @@ Work through these for each lead. One solid hit is enough to fail it, but note a
 - **Path.** Does `warm` rest on a named person or a direct relationship found in `warm.csv` or the profile? If not, correct it to `ecosystem` or `cold`. That changes the ranking, not whether the lead is real.
 - **What they would get.** Is the offer in the project's own price list, tiers or facts? Is it still free to sell? If no offer is on file, that is a missing project fact and no reason to fail or hold: if all else stands, pass the lead and begin `reason` with `Ask Justin:` and what the offer and its price would be. If the record describes an offer that is not on file, correct that item to "What they would get: no offer on file".
 - **Amount.** Is it a figure they are known to have paid, or the project's own price? The record must say which. If nothing supports it, correct it to `null`.
+- **Restricted sector.** This is a lead that sells or promotes alcohol, cannabis or CBD, gambling, tobacco or vaping, or adult content. The record needs the rule that applies where the event or sale takes place, quoted from the regulator, the law, an industry code or the venue's own rules. Look for it yourself if it is missing. If the rule forbids the deal, or the measured share in `facts.md` is below the one it sets, the lead fails. If you cannot find the rule, or it sets a share of the audience over the legal age and the project has none that was measured, the verdict is `hold`: begin `reason` with "ask first:" and say what is missing. This is a hold even though a project fact is missing, and "Ask Justin:" does not turn it into a pass. A bare statement about the audience is not a measure. Never advise describing the project or the audience differently to pass.
 
 ## 7. Decide
 
@@ -127,7 +133,7 @@ Work through these for each lead. One solid hit is enough to fail it, but note a
 |---|---|
 | `pass` | You opened the evidence yourself, tried to refute the lead, and it stands. |
 | `fail` | You have a proven knock-out: wrong country, wrong entity type, sector excluded, spending not eligible, round closed for good, the funder's own page dead, a contact who has gone or has the wrong role or an address built from a name pattern with no published replacement to be found, money that cannot land in time, or another point from section 6 that you can show. |
-| `hold` | It could not be verified either way: a site that blocks reading, a round not open yet whose terms are not published, or a single fact you could not reach. Also a lead in the wrong lane (section 6). |
+| `hold` | It could not be verified either way: a site that blocks reading, a round not open yet whose terms are not published, or a single fact you could not reach. Also a lead in the wrong lane (section 6). Also the cases where section 6 says to hold and begin with "ask first:". |
 
 The difference matters. A failed lead is rejected for good and never researched again. A held lead is checked again on the next run. Failing a lead because a site blocked you throws away money that may be real, and holding a lead you have disproved wastes the next run.
 
@@ -142,7 +148,7 @@ Timing, for grants, loans and programs: if the published times or past rounds sh
 
 Three things are not doubt, and do not stop a lead from passing on their own:
 
-- **A missing fact about the project,** when the funder's rule is clear. A plan where the rule needs something done counts as missing, unless it cannot be done in time. Leave the criterion `unknown`, pass the lead if all else holds, and begin `reason` with `Ask Justin:` and the question.
+- **A missing fact about the project,** when the funder's rule is clear. The measured age share for a restricted-sector lead is the exception (section 6). A plan where the rule needs something done counts as missing, unless it cannot be done in time. Leave the criterion `unknown`, pass the lead if all else holds, and begin `reason` with `Ask Justin:` and the question.
 - **An honest `unknown` or `null`** in a field that does not decide whether the project can get the money, such as a sponsor's budget or how soon it pays, or a funder's silence on AI-written answers.
 - **A preference** the project does not meet, when it is not a requirement.
 
@@ -185,8 +191,8 @@ A list with one entry for each lead you were asked to check:
 - **`id`:** as in the lead's file name.
 - **`verdict`:** `pass | fail | hold`, exactly one of these words.
 - **`reason`:** must make sense alone, because later runs read it without you.
-  - **Fail:** the rule, the funder's words, the link and the project fact it clashes with. This is kept as the reason later runs skip the lead.
-  - **Hold:** what you could not see, where you tried, exactly what would settle it, and the date to look again if there is one.
+  - **Fail:** the rule, the funder's words, the link and the project fact it clashes with. This is kept as the reason later runs skip the lead. For a sound lead that is only too late, it begins "too late:" (section 6).
+  - **Hold:** what you could not see, where you tried, exactly what would settle it, and the date to look again if there is one. Begin it with "ask first:" where section 6 says so.
   - **Pass:** the URL of the funder's own page that you opened yourself or read as a supplied copy, what you tried, and what is still open. For a sponsor, partner or vendor, that is the organisation's own page. A pass without that URL counts as not checked. If a project fact is missing, or only planned where the rule needs it done, `reason` must begin with `Ask Justin:`.
 - **`corrected_fields`:** the lead record's own top-level field names, each with its complete new value, not only the changed part: to change one criterion, give the whole `criteria` list. Never change `id`: that puts the lead on hold and applies nothing. Change `lane` only as section 6 describes, with no other field beside it. Use `{}` when there is nothing to correct. Give the evidence for each correction in `reason`.
 
