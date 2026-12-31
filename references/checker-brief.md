@@ -129,7 +129,7 @@ Work through these for each lead. One solid hit is enough to fail it, but note a
 
 **A new round of a lost program**
 
-If the main session tells you that a lead is checked for a new round, judge the round that is open now, not the one the record describes. Go through every date, amount and rule again, and correct what has changed. Begin `reason` with "new round <date>:", the date this round opened or closes, so that nobody can take an older entry for this one. After that the usual openings follow, such as "Ask Justin:".
+If the main session tells you that a lead is checked for a new round, judge the round that is open now, not the one the record describes. Go through every date, amount and rule again, and correct what has changed. Begin `reason` with "new round <date>:", using the date the main session gave you, so that nobody can take an older entry for this one. After that the usual openings follow, such as "Ask Justin:".
 
 ## 7. Decide
 

@@ -255,7 +255,7 @@ Then write the pitch, which is held back until that person has agreed to introdu
 
 If the warm path is Justin's own relationship, there is no note. Begin the pitch, after the opening, with the shared history: "You had the corner stand last June." It needs a row in `facts.md`. If there is none, leave it out and ask for it in your report.
 
-**A name that was `won` before.** If `{funding_dir}/past/` has a `tracker.csv` in which this organisation is at `won`, look in the `after/` folder of its application there. Write no new pitch until that folder holds the thanks and the fulfilment report, and `## Handover` in the `steps.md` beside it shows that Justin approved both. If they are not there, write nothing and report what is missing. Someone who has not heard how the last deal went should not be asked for the next.
+**A name that was `won` before.** This applies to sponsors, partners and vendors only. If `{funding_dir}/past/` has a `tracker.csv` in which this organisation is at `won`, look in the `after/` folder of its application there. Write no new pitch until that folder holds the thanks, and the fulfilment report where section 8 of `references/handover.md` calls for one, and `## Handover` in the `steps.md` beside it shows that Justin approved them. A note in `facts.md` that Justin sent them himself counts as well. If neither is there, write nothing and report what is missing. Someone who has not heard how the last deal went should not be asked for the next.
 
 In `draft.md` use the headings `## 1. Note to <introducer>` and `## 2. Email to <lead>`, or only the second. Under each: `To:`, `Subject:`, `Attach:`, then the text. Nothing else belongs in the file.
 

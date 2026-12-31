@@ -106,7 +106,7 @@ If the funder bans AI-written answers, he writes them himself: put that in `Gaps
 
 List the proof that winners usually have and this project lacks. Compare the lead's criteria, the funder's scoring guide and its past winners with `facts.md`. Common gaps are audience numbers, a budget split by eligible cost line, past sponsors, results of an earlier edition, a letter from a partner or venue, and a named buyer.
 
-**A name whose earlier outcome was `won`:** look in `past/*/applications/<id>/`. Until its `after/` folder holds the thanks and the fulfilment report, both approved by Justin under `## Handover` in `steps.md` there, the gap comes first in this cell: "No thanks or report sent for the last edition. No new pitch before that." The pitch can be picked, but it is not written until this is closed.
+**A sponsor, partner or vendor whose earlier outcome was `won`:** look in `past/*/applications/<id>/`. Until its `after/` folder holds the thanks, and the fulfilment report where section 8 of `references/handover.md` calls for one, approved by Justin under `## Handover` in `steps.md` there, or `facts.md` says that he sent them himself, the gap comes first in this cell: "No thanks or report sent for the last edition. No new pitch before that." The pitch can be picked, but it is not written until this is closed.
 
 For each gap say what would close it, who has to do it and by when: "No audience count. Ask the venue for last year's gate figure by 2027/01/15." If there is none, write `none`.
 

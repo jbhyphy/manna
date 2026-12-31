@@ -184,7 +184,7 @@ Search the sending mailbox and any other mailbox you can read. **Read only:** do
 For each lead that is `drafted`, `approved` or `sent`, search by address, domain, subject and names. **Then match on the lead's own contact:** the address or organisation in `contact`, or the thread of the pitch itself. A mail that only mentions the lead's name proves nothing, and an introducer is not the lead.
 
 - **The pitch or application is in the sent mail, or a portal confirmation arrived:** set `sent`, with the date in the note. A draft that has disappeared does not prove that it was sent. If it went out without a recorded approval, set `sent` all the same and mention it, except for a lead with a `brief.md`, which never has one. Check that the mail holds this text: an enquiry, or the application of an earlier round, is not the full application.
-- **A person at the lead answered:** set `replied`, with what they said in a few words, and tell Justin before anything else, since somebody is waiting for him. An automatic reply is not an answer.
+- **A person at the lead answered:** set `replied`, with what they said in a few words, and tell Justin before anything else, since somebody is waiting for him. An automatic reply is not an answer, and neither is an answer to an enquiry Justin wrote himself for a funder that bans AI-written answers (section 9): that lead keeps its status.
 - **The mail bounced:** leave the status, note it with the sent date kept in the note, and look for the contact's current published address. Writing to a new address needs his approval.
 - **A note to an introducer went out, or the introducer answered:** the status does not change, because the lead has not been contacted. Record it by setting the same status again with a note, such as "note to introducer sent 2027/01/10, lead not contacted yet", and tell Justin about any answer. Once the introducer has agreed, check that the pitch is still true, create its draft, set it with `tracker.py status <id> drafted --force --draft-link "<where the draft is>"`, and ask Justin to approve it. His approval of the note did not cover the pitch.
 
@@ -276,7 +276,7 @@ This is for a program at `lost`, while the need is still the same. When the need
 
 **Never give this id to `ingest` in this run.** For `ingest` to act on it, the row would have to go back to `found`, and a fail would then delete the row, and with it the outcome Justin set. So you handle this one result by hand:
 
-1. Give the id to the lane's checker, and say that it is checked for a new round and which one. It writes a fresh entry in `_check.json`.
+1. Give the id to the lane's checker, say that it is checked for a new round, and give it the exact date to write after "new round": the day this round opened, as the funder's page gives it. It writes a fresh entry in `_check.json`.
 2. Read that entry yourself. Its `reason` must begin "new round" with the date of this round. If it does not, it is an old entry: have the lead checked again, once. If that fails too, treat it as a hold. A pass must also give the funder's own page, as in section 1 of `references/shortlist.md`.
 3. **`pass`:**
    - Put the values from `corrected_fields` into the lead file and the tracker row, as "The lead record was wrong" in section 1 describes. If `leadcheck.py` then finds an error, undo the change and treat it as a hold.
